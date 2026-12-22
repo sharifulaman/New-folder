@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/theme.dart';
 import '../app/tokens.dart';
+import '../core/words.dart';
 
 /// All text in the app goes through here, so sizes and weights stay the same everywhere.
 class AppText extends StatelessWidget {
@@ -52,7 +53,7 @@ class AppText extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Text(
-      text,
+      AppLanguage.of(context) ? toBangla(text) : text,
       textAlign: align,
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
@@ -63,6 +64,38 @@ class AppText extends StatelessWidget {
         height: 1.25,
         color: color ?? (sub ? c.subText : c.text),
       ),
+    );
+  }
+}
+
+/// "App colours অ্যাপের রঙ": an English title with its Bangla beside it, smaller and lighter.
+/// In Bangla mode only the Bangla is shown.
+class TitleWithBangla extends StatelessWidget {
+  const TitleWithBangla(this.en, this.bn, {super.key, this.small = false, this.color, this.size});
+  final String en;
+  final String bn;
+  final bool small;
+  final Color? color;
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final big = size ?? (small ? TextSizes.body : TextSizes.sectionTitle);
+    final main = color ?? c.text;
+    final style = TextStyle(fontFamily: kFontFamily, fontSize: big, fontWeight: small ? FontWeight.w600 : FontWeight.w700, color: main, height: 1.25);
+    if (AppLanguage.of(context)) return Text(bn, style: style, maxLines: 2, overflow: TextOverflow.ellipsis);
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(text: en),
+        TextSpan(
+          text: '  $bn',
+          style: TextStyle(fontSize: big * 0.8, fontWeight: FontWeight.w400, color: color == null ? c.subText : main.withValues(alpha: 0.7)),
+        ),
+      ]),
+      style: style,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

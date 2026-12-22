@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/make_icon_aliases.py -->
+<resources>
+    <color name="icon_bg_purple">#5B2BC9</color>
+    <color name="icon_bg_blue">#2447E8</color>
+    <color name="icon_bg_green">#0E7F5F</color>
+    <color name="icon_bg_pink">#D93A86</color>
+    <color name="icon_bg_sky">#8FD8F5</color>
+    <color name="icon_bg_mint">#7CF2B4</color>
+    <color name="icon_bg_black">#1B2033</color>
+</resources>

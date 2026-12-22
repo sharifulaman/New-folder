@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../app/tokens.dart';
 import '../../vault/platform_guards.dart';
 import '../../vault/vault_lock.dart';
-import '../../widgets/widgets.dart';
 import 'my_cards_view.dart';
 import 'vault_locked_view.dart';
 

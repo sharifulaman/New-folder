@@ -13,10 +13,13 @@ import 'sms_parser.dart';
 
 /// One SMS as it comes from Android.
 class RawSms {
-  const RawSms({required this.sender, required this.body, required this.at, this.id});
+  const RawSms({required this.sender, required this.body, required this.at, this.id, this.source = EntrySource.sms});
   final String sender;
   final String body;
   final DateTime at;
+
+  /// sms, or email for bank emails (Gmail). Email that cannot be read is skipped, not kept.
+  final EntrySource source;
 
   /// Queue id from Kotlin, so it can be removed after it is handled.
   final String? id;
@@ -75,6 +78,11 @@ class SmsProcessor {
 
     final rec = res.record;
     if (rec == null) {
+      if (m.source == EntrySource.email) {
+        // Emails are often news or offers, not payments: only clear payment emails become entries.
+        out.ignored++;
+        return;
+      }
       await _saveUnreadable(m, res.skip!);
       out.added++;
       out.toCheck++;
@@ -136,7 +144,7 @@ class SmsProcessor {
           category: Value(_category(rec)),
           title: rec.note,
           happenedAt: happened,
-          source: EntrySource.sms,
+          source: m.source,
           trxId: Value(rec.trx.isEmpty ? null : rec.trx),
           needsCheck: Value(rec.chk),
           rawText: Value(maskNumbers(m.body)),
@@ -180,7 +188,7 @@ class SmsProcessor {
   Future<List<(Entry, SmsRecord)>> _recentSms(DateTime around) async {
     final rows = await (_db.select(_db.entries)
           ..where((e) =>
-              e.source.equals(EntrySource.sms.name) &
+              e.source.isIn([EntrySource.sms.name, EntrySource.email.name]) &
               e.amount.isBiggerThanValue(0) &
               e.happenedAt.isBiggerOrEqualValue(around.subtract(const Duration(days: 1))) &
               e.happenedAt.isSmallerOrEqualValue(around.add(const Duration(days: 1)))))

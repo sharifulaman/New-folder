@@ -1,8 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// The release key. Updates only install when they use this same key (README, "Release key").
+// android/key.properties: storeFile=..., storePassword=..., keyAlias=takzo, keyPassword=...  (never in git)
+val keyFile = rootProject.file("key.properties")
+val keyProps = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }
 
 android {
     namespace = "com.shabbirashab.takzo"
@@ -29,11 +36,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyFile.exists()) {
+            create("release") {
+                storeFile = file(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without key.properties: the debug key, only for trying things. Never share that APK as an update.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 }
@@ -51,4 +68,6 @@ flutter {
 dependencies {
     // Runs the SMS worker when the app is closed.
     implementation("androidx.work:work-runtime-ktx:2.9.1")
+    // Home screen shortcut ("My own photo") and notifications.
+    implementation("androidx.core:core-ktx:1.13.1")
 }

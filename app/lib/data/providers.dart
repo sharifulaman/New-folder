@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/tokens.dart';
 import '../core/dates.dart';
+import '../core/theme_mix.dart';
 import '../core/money_rules.dart';
 import 'account_repository.dart';
 import '../vault/card_secrets.dart';
@@ -28,12 +30,26 @@ final accountRepositoryProvider = Provider((ref) => AccountRepository(ref.watch(
 
 /// Settings that screens react to. Changing one rebuilds the screens that watch it.
 class SettingsState {
-  const SettingsState({required this.dailyLimit, required this.language, required this.look, required this.onboarded, required this.smsOn});
+  const SettingsState({
+    required this.dailyLimit,
+    required this.language,
+    required this.look,
+    required this.onboarded,
+    required this.smsOn,
+    this.themeColours = '',
+    this.appIcon = 'tiger_purple',
+    this.nightlySummary = false,
+    this.emailOn = false,
+  });
   final int dailyLimit;
   final String language;
   final Look look;
   final bool onboarded;
   final bool smsOn;
+  final String themeColours;
+  final String appIcon;
+  final bool nightlySummary;
+  final bool emailOn;
   bool get bangla => language == 'bn';
 }
 
@@ -46,8 +62,20 @@ class SettingsController extends Notifier<SettingsState> {
     return _from(s);
   }
 
-  SettingsState _from(AppSettings s) => SettingsState(
-      dailyLimit: s.dailyLimit, language: s.language, look: s.look, onboarded: s.onboarded, smsOn: s.smsOn);
+  SettingsState _from(AppSettings s) {
+    SectionPalette.apply(parseThemeColours(s.themeColours));
+    return SettingsState(
+      dailyLimit: s.dailyLimit,
+      language: s.language,
+      look: s.look,
+      onboarded: s.onboarded,
+      smsOn: s.smsOn,
+      themeColours: s.themeColours,
+      appIcon: s.appIcon,
+      nightlySummary: s.nightlySummary,
+      emailOn: s.emailOn,
+    );
+  }
 
   SettingsState _read() => _from(_s);
 
@@ -55,6 +83,15 @@ class SettingsController extends Notifier<SettingsState> {
   Future<void> setLanguage(String v) async { await _s.setLanguage(v); state = _read(); }
   Future<void> setLook(Look v) async { await _s.setLook(v); state = _read(); }
   Future<void> setSmsOn(bool v) async { await _s.setSmsOn(v); state = _read(); }
+  /// [colours] null = the design colours.
+  Future<void> setTheme(List<HueDark>? colours, int preset) async {
+    await _s.setTheme(colours == null ? '' : themeColoursText(colours), preset);
+    state = _read();
+  }
+
+  Future<void> setAppIcon(String v) async { await _s.setAppIcon(v); state = _read(); }
+  Future<void> setNightlySummary(bool v) async { await _s.setNightlySummary(v); state = _read(); }
+  Future<void> setEmailOn(bool v) async { await _s.setEmailOn(v); state = _read(); }
   Future<void> finishOnboarding() async { await _s.setOnboarded(true); state = _read(); }
 }
 

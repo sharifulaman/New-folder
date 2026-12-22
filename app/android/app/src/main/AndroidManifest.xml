@@ -6,10 +6,18 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- Card vault: fingerprint or screen lock. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Nightly summary and update notices. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Updates (version.json + APK) and bank email. Expense data is never sent. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Install big updates. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"/>
     <application
-        android:label="takzo"
+        android:label="Takzo"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_tiger_purple">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -27,11 +35,685 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- The launcher entry is one of the 56 activity-alias icons below. -->
+        </activity>
+        <!-- ICONS START: made by tool/make_icon_aliases.py, do not edit by hand -->
+        <activity-alias
+            android:name=".Icon_tiger_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_purple"
+            android:label="Takzo"
+            android:enabled="true"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_tiger_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_tiger_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_shapla_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_shapla_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_rickshaw_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_rickshaw_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_family_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_family_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_bank_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_bank_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_ilish_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_ilish_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_doel_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_doel_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_purple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_purple"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_blue"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_blue"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_green"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_green"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_pink"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_pink"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_sky"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_sky"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_mint"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_mint"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_cng_black"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_cng_black"
+            android:label="Takzo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <!-- ICONS END -->
+        <receiver
+            android:name=".Installer$StatusReceiver"
+            android:exported="false"/>
         <receiver
             android:name=".SmsReceiver"
             android:exported="true"

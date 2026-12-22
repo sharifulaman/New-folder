@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/add/add_entry_page.dart';
@@ -11,6 +10,10 @@ import '../features/goals/new_goal_page.dart';
 import '../features/entries/entry_details_page.dart';
 import '../features/pdf/pdf_page.dart';
 import '../features/reports/reports_page.dart';
+import '../features/settings/app_colours_page.dart';
+import '../features/settings/app_icon_page.dart';
+import '../features/settings/app_update_page.dart';
+import '../features/settings/backup_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/start/allow_sms_page.dart';
 import '../features/vault/add_card_page.dart';
@@ -20,7 +23,6 @@ import '../features/start/choose_accounts_page.dart';
 import '../features/start/loading_page.dart';
 import '../features/start/welcome_page.dart';
 import '../features/today/today_page.dart';
-import '../widgets/widgets.dart';
 import 'app_shell.dart';
 
 /// Every screen and its address, in one place.
@@ -62,6 +64,13 @@ final router = GoRouter(
     GoRoute(path: '/entries', builder: (_, __) => const EntriesPage()),
     GoRoute(path: '/entry/:id', builder: (_, s) => EntryDetailsPage(id: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
+    GoRoute(path: '/settings/colours', builder: (_, __) => const AppColoursPage()),
+    GoRoute(path: '/settings/icon', builder: (_, __) => const AppIconPage()),
+    GoRoute(path: '/settings/backup', builder: (_, __) => const BackupPage()),
+    GoRoute(
+      path: '/settings/update',
+      builder: (_, s) => AppUpdatePage(startNow: s.uri.queryParameters['install'] == '1'),
+    ),
     GoRoute(path: '/check', builder: (_, __) => const CheckPage()),
     GoRoute(path: '/pdf', builder: (_, __) => const PdfPage()),
     GoRoute(path: '/vault', builder: (_, __) => const VaultPage()),

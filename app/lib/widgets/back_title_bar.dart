@@ -8,7 +8,10 @@ import 'round_icon_button.dart';
 
 /// Top of a normal page: back button and title.
 class BackTitleBar extends StatelessWidget {
-  const BackTitleBar({super.key, required this.title, this.trailing, this.onBack});
+  const BackTitleBar({super.key, required this.title, this.trailing, this.onBack, this.bangla});
+
+  /// Bangla shown beside the title (smaller).
+  final String? bangla;
   final String title;
   final Widget? trailing;
 
@@ -29,7 +32,7 @@ class BackTitleBar extends StatelessWidget {
           onPressed: onBack ?? () => context.canPop() ? context.pop() : context.go('/today'),
         ),
         const SizedBox(width: 16),
-        Expanded(child: AppText.title(title, maxLines: 1)),
+        Expanded(child: bangla == null ? AppText.title(title, maxLines: 1) : TitleWithBangla(title, bangla!, size: TextSizes.pageTitle)),
         if (trailing != null) trailing!,
       ]),
     );

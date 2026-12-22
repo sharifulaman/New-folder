@@ -2,14 +2,9 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart' show GlobalKey;
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:share_plus/share_plus.dart';
-import 'dart:io';
 
 /// Turns pictures of the report pages into one PDF.
 /// The pages are drawn by Flutter (so Bangla joined letters are right) and placed in the PDF as images.
@@ -40,32 +35,3 @@ Future<Uint8List> pdfFromPngs(List<Uint8List> pages) async {
   }
   return doc.save();
 }
-
-/// Where a finished PDF goes. Tests replace this with a fake.
-abstract class ReportOutput {
-  /// Opens the phone's share sheet.
-  Future<void> share(String fileName, Uint8List bytes);
-
-  /// Saves into the Downloads folder. Returns where it went, e.g. "Downloads/Takzo/…pdf".
-  Future<String> save(String fileName, Uint8List bytes);
-}
-
-class PhoneReportOutput implements ReportOutput {
-  static const _channel = MethodChannel('takzo/files');
-
-  @override
-  Future<void> share(String fileName, Uint8List bytes) async {
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/$fileName');
-    await file.writeAsBytes(bytes, flush: true);
-    await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/pdf')], subject: 'Takzo report'));
-  }
-
-  @override
-  Future<String> save(String fileName, Uint8List bytes) async {
-    final where = await _channel.invokeMethod<String>('saveToDownloads', {'name': fileName, 'bytes': bytes});
-    return where ?? 'Downloads/Takzo/$fileName';
-  }
-}
-
-final reportOutputProvider = Provider<ReportOutput>((ref) => PhoneReportOutput());

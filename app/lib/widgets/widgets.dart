@@ -45,3 +45,6 @@ export 'voice_bits.dart';
 export 'card_face.dart';
 export 'bank_picker.dart';
 export 'report_paper.dart';
+export 'colour_bits.dart';
+export 'app_icon_tile.dart';
+export 'loading_scene.dart';

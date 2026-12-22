@@ -6,7 +6,10 @@ import 'app_text.dart';
 
 /// A label above a text box: "Name", "Price in taka".
 class LabeledField extends StatelessWidget {
-  const LabeledField({super.key, required this.label, required this.controller, this.keyboard, this.hint, this.help, this.onChanged});
+  const LabeledField({super.key, required this.label, required this.controller, this.keyboard, this.hint, this.help, this.onChanged, this.obscure = false});
+
+  /// Hides what is typed (passwords).
+  final bool obscure;
   final String label;
   final TextEditingController controller;
   final TextInputType? keyboard;
@@ -26,6 +29,9 @@ class LabeledField extends StatelessWidget {
           controller: controller,
           keyboardType: keyboard,
           onChanged: onChanged,
+          obscureText: obscure,
+          autocorrect: !obscure,
+          enableSuggestions: !obscure,
           style: TextStyle(fontFamily: kFontFamily, fontSize: TextSizes.body, color: c.text),
           decoration: InputDecoration(
             hintText: hint,

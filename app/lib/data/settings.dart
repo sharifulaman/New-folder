@@ -23,6 +23,23 @@ class AppSettings {
   /// The one-time "Bangla voice may need internet" note.
   bool get voiceNoticeSeen => _p.getBool('voiceNoticeSeen') ?? false;
 
+  /// Own section colours, "h,k;h,k;h,k;h,k". Empty = design colours.
+  String get themeColours => _p.getString('themeColours') ?? '';
+
+  /// Which ready theme is chosen (0-4), or -1 for your own colours.
+  int get themePreset => _p.getInt('themePreset') ?? 0;
+
+  /// App icon: "tiger_purple" style id.
+  String get appIcon => _p.getString('appIcon') ?? 'tiger_purple';
+
+  bool get nightlySummary => _p.getBool('nightlySummary') ?? false;
+  bool get emailOn => _p.getBool('emailOn') ?? false;
+  bool get autoUpdate => _p.getBool('autoUpdate') ?? true;
+  bool get tellUpdate => _p.getBool('tellUpdate') ?? true;
+
+  /// First start shows the long loading animation, after that 1 second.
+  bool get seenIntro => _p.getBool('seenIntro') ?? false;
+
   bool get bangla => language == 'bn';
 
   Future<void> setDailyLimit(int v) => _p.setInt('dailyLimit', v);
@@ -34,5 +51,16 @@ class AppSettings {
   Future<void> setSmsOn(bool v) => _p.setBool('smsOn', v);
   Future<void> setLastSmsReadAt(int v) => _p.setInt('lastSmsReadAt', v);
   Future<void> setVoiceNoticeSeen(bool v) => _p.setBool('voiceNoticeSeen', v);
+  Future<void> setTheme(String colours, int preset) async {
+    await _p.setString('themeColours', colours);
+    await _p.setInt('themePreset', preset);
+  }
+
+  Future<void> setAppIcon(String v) => _p.setString('appIcon', v);
+  Future<void> setNightlySummary(bool v) => _p.setBool('nightlySummary', v);
+  Future<void> setEmailOn(bool v) => _p.setBool('emailOn', v);
+  Future<void> setAutoUpdate(bool v) => _p.setBool('autoUpdate', v);
+  Future<void> setTellUpdate(bool v) => _p.setBool('tellUpdate', v);
+  Future<void> setSeenIntro(bool v) => _p.setBool('seenIntro', v);
   Future<void> setUserName(String v) => _p.setString('userName', v);
 }

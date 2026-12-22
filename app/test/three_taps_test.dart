@@ -20,7 +20,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'onboarded': true});
+    SharedPreferences.setMockInitialValues({'onboarded': true, 'seenIntro': true});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase.memory();
 

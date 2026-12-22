@@ -12,7 +12,15 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.section = Section.today,
     this.secondary = false,
+    this.color,
+    this.textColor,
   });
+
+  /// Text colour for light buttons (yellow, mint).
+  final Color? textColor;
+
+  /// A colour of its own (App colours page uses the chosen colour).
+  final Color? color;
 
   final String label;
   final VoidCallback? onPressed;
@@ -25,8 +33,8 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final enabled = onPressed != null;
-    final bg = secondary ? c.control : (c.isBlack ? c.selected : section.main);
-    final fg = secondary ? c.text : Colors.white;
+    final bg = color ?? (secondary ? c.control : (c.isBlack ? c.selected : section.main));
+    final fg = textColor ?? (secondary ? c.text : Colors.white);
     return Semantics(
       button: true,
       enabled: enabled,

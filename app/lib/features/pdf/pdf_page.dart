@@ -9,6 +9,7 @@ import '../../core/report_doc.dart';
 import '../../core/report_math.dart';
 import '../../data/providers.dart';
 import '../../pdf/pdf_export.dart';
+import '../../platform/file_output.dart';
 import '../../widgets/widgets.dart';
 
 /// 13 PDF report: Weekly or Monthly, a preview of the paper, Share or Save.
@@ -84,7 +85,7 @@ class _PdfPageState extends ConsumerState<PdfPage> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final doc = _doc(ref);
-    final out = ref.watch(reportOutputProvider);
+    final out = ref.watch(fileOutputProvider);
     if (_keys.length != doc.pageCount) {
       _keys
         ..clear()

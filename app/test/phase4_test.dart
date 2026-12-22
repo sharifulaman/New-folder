@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,7 +74,7 @@ Future<void> boot(WidgetTester tester, AppDatabase db, List<Override> extra) asy
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'onboarded': true, 'voiceNoticeSeen': true, 'userName': 'Shabbir Ashab'});
+  SharedPreferences.setMockInitialValues({'onboarded': true, 'seenIntro': true, 'voiceNoticeSeen': true, 'userName': 'Shabbir Ashab'});
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [
