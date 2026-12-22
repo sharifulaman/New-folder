@@ -18,6 +18,7 @@ import 'package:takzo/data/settings.dart';
 import 'package:takzo/pdf/pdf_export.dart';
 import 'package:takzo/vault/card_secrets.dart';
 import 'package:takzo/vault/platform_guards.dart';
+import 'package:takzo/vault/vault_passcode.dart';
 import 'package:takzo/voice/speech_input.dart';
 import 'package:takzo/widgets/widgets.dart';
 
@@ -39,16 +40,26 @@ class FakeSpeech implements SpeechInput {
 }
 
 class FakeAuth implements DeviceAuth {
-  FakeAuth({this.ok = true, this.available = true});
-  bool ok, available;
+  FakeAuth({this.ok = true, this.available = true, this.finger = false});
+  bool ok, available, finger;
   int asked = 0;
   @override
   Future<bool> isAvailable() async => available;
   @override
-  Future<bool> authenticate(String reason) async {
+  Future<bool> hasFingerprint() async => finger;
+  @override
+  Future<bool> authenticate(String reason, {bool fingerprintOnly = false}) async {
     asked++;
     return ok;
   }
+}
+
+Future<void> typeCode(WidgetTester tester, String code) async {
+  for (final d in code.split('')) {
+    await tester.tap(find.text(d).last);
+    await tester.pump();
+  }
+  await settle(tester);
 }
 
 class FakeGuards implements ScreenSecurity, SensitiveClipboard {
@@ -124,7 +135,7 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('Vault: asks every time, shows only last 4, copies safely, closes after 30 seconds', (tester) async {
+  testWidgets('Vault: passcode every time, shows only last 4, copies safely, closes after 30 seconds', (tester) async {
     final db = AppDatabase.memory();
     final secrets = MemorySecrets();
     final guards = FakeGuards();
@@ -141,9 +152,16 @@ void main() {
 
     router.go('/vault');
     await settle(tester);
-    expect(auth.asked, 1);
     expect(guards.secure, isTrue); // no screenshots
+    // First time: make a passcode, twice.
+    expect(find.text('Make a 4-digit passcode'), findsOneWidget);
+    await typeCode(tester, '1234');
+    expect(find.text('Type it again'), findsOneWidget);
+    await typeCode(tester, '1234');
+    expect(auth.asked, 0); // fingerprint is off by default
     expect(find.text('My cards'), findsOneWidget);
+    // Only a hash is kept.
+    expect(secrets.map.values.contains('1234'), isFalse);
     expect(find.text('•••• •••• •••• 8890'), findsOneWidget);
     expect(find.text('4111 1111 1111 8890'), findsNothing);
     expect(find.text('5th'), findsOneWidget);
@@ -169,37 +187,67 @@ void main() {
     // 30 seconds later it closes itself.
     await tester.pump(const Duration(seconds: 31));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Touch the sensor to open'), findsOneWidget);
+    expect(find.text('Type your vault passcode'), findsOneWidget);
     expect(find.text('•••• •••• •••• 8890'), findsNothing);
+    expect(find.byIcon(Icons.fingerprint), findsNothing);
 
-    // Opening again asks again.
-    await tester.tap(find.byIcon(Icons.fingerprint));
-    await settle(tester);
-    expect(auth.asked, 2);
+    // Wrong passcode stays closed; right one opens.
+    await typeCode(tester, '9999');
+    expect(find.text('Wrong passcode. Please try again.'), findsOneWidget);
+    await typeCode(tester, '1234');
     expect(find.text('My cards'), findsOneWidget);
 
     // Going to the background closes it too.
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(milliseconds: 100));
-    // Coming back, it is closed and asks again (frames are paused while in the background).
-    expect(find.text('Touch the sensor to open'), findsOneWidget);
+    expect(find.text('Type your vault passcode'), findsOneWidget);
     await finish(tester);
   });
 
-  testWidgets('Vault stays closed when the fingerprint is refused or the phone has no lock', (tester) async {
+  testWidgets('Vault: 5 wrong passcodes make it wait; fingerprint opens when switched on', (tester) async {
     final db = AppDatabase.memory();
-    final auth = FakeAuth(ok: false);
-    await boot(tester, db, [deviceAuthProvider.overrideWithValue(auth), screenSecurityProvider.overrideWithValue(FakeGuards())]);
+    final secrets = MemorySecrets();
+    final auth = FakeAuth(finger: true, ok: false);
+    await tester.runAsync(() async {
+      final p = VaultPasscode(secrets);
+      await p.set('2468');
+      await p.setFingerprintOn(true);
+    });
+    await boot(tester, db, [
+      cardSecretsProvider.overrideWithValue(secrets),
+      deviceAuthProvider.overrideWithValue(auth),
+      screenSecurityProvider.overrideWithValue(FakeGuards()),
+    ]);
     router.go('/vault');
     await settle(tester);
-    expect(find.text('Touch the sensor to open'), findsOneWidget);
+    expect(auth.asked, 1); // asked for the finger at once
+    expect(find.text('Type your vault passcode'), findsOneWidget);
+    expect(find.byIcon(Icons.fingerprint), findsOneWidget);
+
+    for (var i = 0; i < 5; i++) {
+      await typeCode(tester, '0000');
+    }
+    expect(find.textContaining('Too many wrong tries'), findsOneWidget);
+    await typeCode(tester, '2468'); // right, but must wait
     expect(find.text('My cards'), findsNothing);
 
-    auth.available = false;
-    await tester.tap(find.text('Unlock'));
+    auth.ok = true;
+    await tester.tap(find.byIcon(Icons.fingerprint));
     await settle(tester);
-    expect(find.textContaining('Set a fingerprint or screen lock'), findsOneWidget);
+    expect(find.text('My cards'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('Settings: fingerprint switch only when the phone has a fingerprint', (tester) async {
+    final db = AppDatabase.memory();
+    final secrets = MemorySecrets();
+    final auth = FakeAuth(finger: false);
+    await boot(tester, db, [cardSecretsProvider.overrideWithValue(secrets), deviceAuthProvider.overrideWithValue(auth)]);
+    router.go('/settings');
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text('Make a passcode'), 200);
+    expect(find.text('Open with fingerprint'), findsNothing);
     await finish(tester);
   });
 

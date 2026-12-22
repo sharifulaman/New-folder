@@ -4,11 +4,11 @@ import 'package:go_router/go_router.dart';
 import '../../app/tokens.dart';
 import '../../widgets/widgets.dart';
 
-/// 18 The closed vault: a big fingerprint and an Unlock button.
+/// 18 The closed vault: back button and title over [child] (the passcode pad or the setup steps).
 class VaultLockedView extends StatelessWidget {
-  const VaultLockedView({super.key, required this.onUnlock, this.problem});
-  final VoidCallback onUnlock;
-  final String? problem;
+  const VaultLockedView({super.key, required this.child, this.footer});
+  final Widget child;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -25,30 +25,21 @@ class VaultLockedView extends StatelessWidget {
       Expanded(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Material(
-                color: const Color(0xFF7143DC),
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: onUnlock,
-                  child: const SizedBox(width: 168, height: 168, child: Icon(Icons.fingerprint, size: 96, color: Colors.white)),
-                ),
+              Container(
+                width: 72,
+                height: 72,
+                decoration: const BoxDecoration(color: Color(0xFF7143DC), shape: BoxShape.circle),
+                child: const Icon(Icons.lock_outline, size: 36, color: Colors.white),
               ),
-              const SizedBox(height: 28),
-              const AppText('Touch the sensor to open', size: TextSizes.sectionTitle + 2, weight: FontWeight.w700, color: Colors.white, align: TextAlign.center, maxLines: 2),
-              const SizedBox(height: 10),
-              AppText.body(problem ?? 'Your cards are locked on this phone. The vault closes itself after 30 seconds.',
-                  color: problem == null ? Colors.white70 : kYellow, align: TextAlign.center),
+              const SizedBox(height: 20),
+              child,
             ]),
           ),
         ),
       ),
-      Padding(
-        padding: const EdgeInsets.all(kPagePadding),
-        child: HeroButton(label: 'Unlock', yellow: true, expand: true, onPressed: onUnlock),
-      ),
+      if (footer != null) Padding(padding: const EdgeInsets.fromLTRB(kPagePadding, 0, kPagePadding, 12), child: footer),
     ]);
   }
 }

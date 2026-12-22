@@ -16,6 +16,7 @@ import '../features/settings/app_update_page.dart';
 import '../features/settings/backup_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/start/allow_sms_page.dart';
+import '../features/settings/passcode_page.dart';
 import '../features/vault/add_card_page.dart';
 import '../features/vault/vault_page.dart';
 import '../features/voice/voice_page.dart';
@@ -67,6 +68,7 @@ final router = GoRouter(
     GoRoute(path: '/settings/colours', builder: (_, __) => const AppColoursPage()),
     GoRoute(path: '/settings/icon', builder: (_, __) => const AppIconPage()),
     GoRoute(path: '/settings/backup', builder: (_, __) => const BackupPage()),
+    GoRoute(path: '/settings/passcode', builder: (_, __) => const PasscodePage()),
     GoRoute(
       path: '/settings/update',
       builder: (_, s) => AppUpdatePage(startNow: s.uri.queryParameters['install'] == '1'),

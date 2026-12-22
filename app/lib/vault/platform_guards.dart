@@ -10,8 +10,12 @@ abstract class DeviceAuth {
   /// True when the phone has a screen lock or fingerprint set up.
   Future<bool> isAvailable();
 
+  /// True when a fingerprint (or face) is enrolled on this phone.
+  Future<bool> hasFingerprint();
+
   /// Asks the user. False when they cancel or fail.
-  Future<bool> authenticate(String reason);
+  /// [fingerprintOnly]: no PIN or pattern fallback, only the sensor.
+  Future<bool> authenticate(String reason, {bool fingerprintOnly = false});
 }
 
 class LocalDeviceAuth implements DeviceAuth {
@@ -27,10 +31,19 @@ class LocalDeviceAuth implements DeviceAuth {
   }
 
   @override
-  Future<bool> authenticate(String reason) async {
+  Future<bool> hasFingerprint() async {
     try {
-      // biometricOnly false: the phone's PIN or pattern also works, so a hurt finger never locks you out.
-      return await _auth.authenticate(localizedReason: reason);
+      if (!await _auth.canCheckBiometrics) return false;
+      return (await _auth.getAvailableBiometrics()).isNotEmpty;
+    } on Exception {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> authenticate(String reason, {bool fingerprintOnly = false}) async {
+    try {
+      return await _auth.authenticate(localizedReason: reason, biometricOnly: fingerprintOnly);
     } on Exception {
       return false;
     }

@@ -12,6 +12,8 @@ import '../../data/tables.dart' show AccountKind;
 import '../../email/gmail_reader.dart';
 import '../../platform/phone_schedule.dart';
 import '../../update/update_service.dart';
+import '../../vault/platform_guards.dart';
+import '../../vault/vault_passcode.dart';
 import '../../widgets/widgets.dart';
 
 /// Daily limit goes up and down by Tk 100 with the − and + buttons.
@@ -31,6 +33,7 @@ class SettingsPage extends ConsumerWidget {
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final connected = accounts.where((a) => a.kind != AccountKind.cash).length;
     final update = ref.watch(availableUpdateProvider).value;
+    final vault = ref.watch(vaultLockSetupProvider).value;
 
     return Scaffold(
       body: SafeArea(
@@ -140,6 +143,31 @@ class SettingsPage extends ConsumerWidget {
                   await ctl.setNightlySummary(on);
                 },
               ),
+              const SizedBox(height: 16),
+              const TitleWithBangla('Card vault lock', 'কার্ড ভল্টের তালা'),
+              const SizedBox(height: 8),
+              _LinkRow(
+                icon: Icons.pin_outlined,
+                title: vault?.passcodeSet == true ? 'Change passcode' : 'Make a passcode',
+                onTap: () => context.push('/settings/passcode'),
+              ),
+              // Shown only when a fingerprint is set up on this phone.
+              if (vault != null && vault.phoneHasFingerprint)
+                _SwitchRow(
+                  icon: Icons.fingerprint,
+                  title: 'Open with fingerprint',
+                  text: vault.passcodeSet ? 'Passcode still works' : 'Make a passcode first',
+                  value: vault.fingerprintOn,
+                  onChanged: (on) async {
+                    final p = ref.read(vaultPasscodeProvider);
+                    if (on) {
+                      if (!vault.passcodeSet) return _say(context, 'Make a vault passcode first. It is the backup when the finger does not work.');
+                      if (!await ref.read(deviceAuthProvider).authenticate('Turn on fingerprint for the vault', fingerprintOnly: true)) return;
+                    }
+                    await p.setFingerprintOn(on);
+                    ref.invalidate(vaultLockSetupProvider);
+                  },
+                ),
               const SizedBox(height: 16),
               const TitleWithBangla('Your data', 'আপনার তথ্য'),
               const SizedBox(height: 8),
