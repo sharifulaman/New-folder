@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/tokens.dart';
 import '../../data/providers.dart';
 import '../../sms/sms_processor.dart';
 import '../../widgets/widgets.dart';
@@ -76,37 +75,12 @@ class _LoadingPageState extends ConsumerState<LoadingPage> {
   Widget build(BuildContext context) {
     final (en, bn) = _steps[_step];
     return Scaffold(
-      backgroundColor: Section.today.main,
-      body: Stack(children: [
-        const Positioned(left: 0, right: 0, bottom: 0, height: 500, child: LoadingScene()),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(kPagePadding, 32, kPagePadding, 0),
-            child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                AppIconTile.of(ref.read(settingsStateProvider).appIcon, size: 64),
-                const SizedBox(width: 14),
-                const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Takzo', style: TextStyle(fontFamily: kFontFamily, fontSize: 40, fontWeight: FontWeight.w700, color: Colors.white, height: 1)),
-                  Text('ট্যাকজো', style: TextStyle(fontFamily: kFontFamily, fontSize: 20, color: Color(0xFFE8DFFF))),
-                ]),
-              ]),
-              const SizedBox(height: 24),
-              const Text('পরিবারের খরচ, এক জায়গায়',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: kFontFamily, fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
-              const Text("Your family's spending, in one place",
-                  textAlign: TextAlign.center, style: TextStyle(fontFamily: kFontFamily, fontSize: 16, color: Color(0xFFE8DFFF))),
-              const SizedBox(height: 24),
-              Padding(padding: const EdgeInsets.symmetric(horizontal: 40), child: LoadingSegments(progress: _progress)),
-              const SizedBox(height: 12),
-              Text('$en  $bn',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontFamily: kFontFamily, fontSize: 15, color: Colors.white)),
-            ]),
-          ),
-        ),
-      ]),
+      body: LoadingView(
+        icon: AppIconTile.of(ref.read(settingsStateProvider).appIcon, size: 64),
+        progress: _progress,
+        step: en,
+        stepBn: bn,
+      ),
     );
   }
 }

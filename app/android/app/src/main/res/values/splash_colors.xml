@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same purple as the loading screen (Section.today.main), so start-up shows no jump. -->
+    <color name="splash_purple">#5B2BC9</color>
+</resources>

@@ -197,3 +197,52 @@ class LoadingSegments extends StatelessWidget {
         ]),
       );
 }
+
+/// The whole 01 Loading screen picture: icon, name, tagline, progress and the rickshaw scene.
+/// Used by LoadingPage, and by main() before the database is open, so the phone shows it at once.
+class LoadingView extends StatelessWidget {
+  const LoadingView({super.key, required this.icon, required this.progress, required this.step, required this.stepBn});
+
+  /// The app icon tile (the user's chosen icon).
+  final Widget icon;
+  final double progress;
+  final String step;
+  final String stepBn;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: Section.today.main,
+      child: Stack(children: [
+        const Positioned(left: 0, right: 0, bottom: 0, height: 500, child: LoadingScene()),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(kPagePadding, 32, kPagePadding, 0),
+            child: Column(children: [
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                icon,
+                const SizedBox(width: 14),
+                const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Takzo', style: TextStyle(fontFamily: kFontFamily, fontSize: 40, fontWeight: FontWeight.w700, color: Colors.white, height: 1)),
+                  Text('ট্যাকজো', style: TextStyle(fontFamily: kFontFamily, fontSize: 20, color: Color(0xFFE8DFFF))),
+                ]),
+              ]),
+              const SizedBox(height: 24),
+              const Text('পরিবারের খরচ, এক জায়গায়',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontFamily: kFontFamily, fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
+              const Text("Your family's spending, in one place",
+                  textAlign: TextAlign.center, style: TextStyle(fontFamily: kFontFamily, fontSize: 16, color: Color(0xFFE8DFFF))),
+              const SizedBox(height: 24),
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 40), child: LoadingSegments(progress: progress)),
+              const SizedBox(height: 12),
+              Text('$step  $stepBn',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: kFontFamily, fontSize: 15, color: Colors.white)),
+            ]),
+          ),
+        ),
+      ]),
+    );
+  }
+}

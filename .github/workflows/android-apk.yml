@@ -1,0 +1,147 @@
+# Builds a small Takzo APK (arm64 only, Dart code obfuscated, R8 shrinking on).
+#
+# Run it:  GitHub -> Actions -> "Android APK" -> Run workflow   (APK is in the run's Artifacts)
+# Release: raise `version:` in app/pubspec.yaml, then push a tag:
+#            git tag v1.2.0 && git push origin v1.2.0
+#          The tag build makes a GitHub Release with the APK and version.json, so phones see the update.
+#
+# Secrets (repo Settings -> Secrets and variables -> Actions). Needed for tag releases:
+#   TAKZO_KEYSTORE_BASE64   the .jks file as base64   (PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes("takzo-release.jks")) | Set-Clipboard)
+#   TAKZO_STORE_PASSWORD    keystore password
+#   TAKZO_KEY_ALIAS         takzo
+#   TAKZO_KEY_PASSWORD      key password
+# Without them a manual run still builds, signed with a throwaway debug key: fine for trying, never as an update.
+
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    env:
+      HAS_KEY: ${{ secrets.TAKZO_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      - name: A release needs the release key
+        if: startsWith(github.ref, 'refs/tags/') && env.HAS_KEY != 'true'
+        run: |
+          echo "::error::Add the TAKZO_KEYSTORE_BASE64 secret first. An update signed with another key will not install on phones."
+          exit 1
+
+      - name: Put the release key in place
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TAKZO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.TAKZO_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TAKZO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TAKZO_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/takzo-release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/takzo-release.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - name: Build small APK (arm64 only)
+        run: |
+          flutter build apk --release \
+            --target-platform android-arm64 \
+            --obfuscate --split-debug-info=build/symbols
+
+      - name: Name the APK and write version.json
+        id: out
+        run: |
+          full=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          version=${full%%+*}
+          build=${full##*+}
+          apk="takzo-$version.apk"
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/$apk"
+          sha=$(sha256sum "dist/$apk" | cut -d' ' -f1)
+          size=$(python3 -c "import os;print(round(os.path.getsize('dist/$apk')/1048576,1))")
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/$apk"
+          python3 - "$version" "$build" "$size" "$sha" "$url" <<'PY'
+          import json, os, sys
+          version, build, size, sha, url = sys.argv[1:]
+          news = {"en": [], "bn": []}
+          if os.path.exists("whats-new.json"):
+              news = json.load(open("whats-new.json", encoding="utf-8"))
+          json.dump({"version": version, "build": int(build), "sizeMb": float(size), "sha256": sha,
+                     "url": url, "news": news}, open("dist/version.json", "w", encoding="utf-8"),
+                    ensure_ascii=False, indent=2)
+          PY
+          echo "apk=$apk" >> "$GITHUB_OUTPUT"
+          echo "### Takzo $version (build $build): $size MB" >> "$GITHUB_STEP_SUMMARY"
+          echo "Signed with release key: $HAS_KEY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the tag matches pubspec version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          want="v$(grep -E '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
+          if [ "$want" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag is $GITHUB_REF_NAME but pubspec.yaml says $want."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: takzo-apk
+          path: |
+            app/dist/*.apk
+            app/dist/version.json
+          retention-days: 14
+
+      # Needed to read crash stack traces from the obfuscated build. Never shipped to phones.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: app/build/symbols
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/dist/${{ steps.out.outputs.apk }}
+            app/dist/version.json
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/takzo-release.jks"

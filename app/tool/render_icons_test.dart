@@ -14,14 +14,17 @@ const res = 'android/app/src/main/res';
 
 Color hex(String h) => Color(int.parse(h.substring(1), radix: 16) | 0xFF000000);
 
-Future<ui.Image> draw(PictureInfo pic, int px, {Color? background, double radius = 0}) {
+/// [art] = how much of the square the picture fills, centred.
+Future<ui.Image> draw(PictureInfo pic, int px, {Color? background, double radius = 0, double art = 1}) {
   final rec = ui.PictureRecorder();
   final canvas = Canvas(rec);
   if (background != null) {
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, px.toDouble(), px.toDouble()), Radius.circular(radius)),
         Paint()..color = background);
   }
-  canvas.scale(px / pic.size.width, px / pic.size.height);
+  final side = px * art;
+  canvas.translate((px - side) / 2, (px - side) / 2);
+  canvas.scale(side / pic.size.width, side / pic.size.height);
   canvas.drawPicture(pic.picture);
   return rec.endRecording().toImage(px, px);
 }
@@ -42,11 +45,12 @@ void main() {
       final id = p['id'] as String;
       final svg = File('assets/icons/$id.svg').readAsStringSync();
       final pic = await vg.loadPicture(SvgStringLoader(svg), null);
-      // Adaptive icon front layer: 108dp at xxxhdpi = 432 px. The pictures are drawn for the 108 grid already.
-      await save(await draw(pic, 432), '$res/drawable-xxxhdpi/ic_fg_$id.png');
+      // Adaptive icon front layer: 108dp at xxxhdpi = 432 px. Android only shows the middle 66dp for sure
+      // (circle, squircle or splash mask), so the picture is shrunk into that safe zone.
+      await save(await draw(pic, 432, art: 0.62), '$res/drawable-xxxhdpi/ic_fg_$id.png');
       // Old phones (before Android 8): a finished square picture per background.
       for (final b in backgrounds.entries) {
-        await save(await draw(pic, 192, background: hex(b.value), radius: 40), '$res/mipmap-xxxhdpi/ic_${id}_${b.key}.png');
+        await save(await draw(pic, 192, background: hex(b.value), radius: 40, art: 0.8), '$res/mipmap-xxxhdpi/ic_${id}_${b.key}.png');
       }
       pic.picture.dispose();
     }

@@ -51,6 +51,7 @@ android {
         release {
             // Without key.properties: the debug key, only for trying things. Never share that APK as an update.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
