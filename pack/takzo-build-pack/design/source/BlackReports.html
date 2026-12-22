@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports, full black</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#5FD3A8;text-decoration:none}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes rowA{from{opacity:0;transform:translateX(30px)}}
+@keyframes popA{0%{transform:scale(.3) rotate(-25deg)}65%{transform:scale(1.150) rotate(6deg)}}
+@keyframes rowB{from{opacity:0;transform:translateX(30px)}}
+@keyframes popB{0%{transform:scale(.3) rotate(-25deg)}65%{transform:scale(1.150) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input::placeholder{color:#B6B6BE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #000000; color: #FFFFFF; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<div style="padding: 42px 20px 0; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.15">Reports <span lang="bn" style="font-size: 18px; font-weight: 400; color: #D3F3E6">রিপোর্ট</span></h1><span style="display: flex; gap: 8px"><a href="BlackPdfReport.dc.html" aria-label="PDF report" style="min-height: 44px; padding: 0 12px; border-radius: 14px; background: #FFD23F; color: #0E1630; display: flex; align-items: center; gap: 5px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"></path></svg>PDF</a><a href="BlackEntries.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 14px; background: #18795B; color: #FFFFFF; display: flex; align-items: center; font-weight: 600">All entries</a></span></div>
+<div style="margin: 10px 20px 0; padding: 4px; border-radius: 16px; background: #1A1A1E; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="height: 44px; border: 0; border-radius: 13px; background: {{t.bg}}; color: {{t.ink}}; font-size: 17px; font-weight: 600; transition: background .25s">{{t.n}}</button></sc-for></div>
+<div style="padding: 10px 20px 0; display: flex; justify-content: space-between; align-items: flex-end"><span><span style="font-size: 15px; color: #D3F3E6">{{range}}</span><strong style="display: block; font-size: 42px; font-weight: 700; line-height: 1">Tk {{total}}</strong></span><span style="padding: 5px 12px; border-radius: 14px; background: #7CF2B4; color: #0E1630; font-size: 15px; font-weight: 700">{{note}}</span></div>
+<div style="position: absolute; left: 0; right: 0; top: 234px; bottom: 0; background: #0D0D0F; border-radius: 28px 28px 0 0; color: #FFFFFF"></div>
+<div style="position: absolute; left: 14px; right: 14px; top: 244px; height: 194px; display: flex"><sc-for list="{{cols}}" as="c" hint-placeholder-count="7"><button type="button" aria-label="{{c.label}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="position: relative; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: #FFFFFF"><span style="position: absolute; left: 50%; bottom: 28px; width: {{bw}}; margin-left: {{bm}}; display: flex; flex-direction: column-reverse; gap: 2px; opacity: {{c.o}}; transition: opacity .25s"><sc-for list="{{c.seg}}" as="g" hint-placeholder-count="3"><span style="display: block; height: {{g.h}}; border-radius: 6px; background: {{g.c}}; transition: {{g.tr}}"></span></sc-for><span style="position: absolute; left: -12px; right: -12px; top: -20px; font-size: 14px; font-weight: 700; line-height: 1.2">{{c.v}}</span></span><span style="position: absolute; left: 1px; right: 1px; bottom: 2px; padding: 2px 0; border-radius: 10px; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600; transition: background .2s">{{c.d}}</span></button></sc-for></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 446px; color: #FFFFFF"><h2 style="margin: 0 0 2px; font-size: 18px; font-weight: 700">{{head}} <span lang="bn" style="font-size: 15px; font-weight: 400; color: #B6B6BE">কোথায় খরচ হলো</span></h2>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; height: 55px; animation: {{c.in}}"><span style="width: 42px; height: 42px; flex: none; border-radius: 14px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; animation: {{c.pop}}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 600; line-height: 1.25"><span>{{c.n}} <span lang="bn" style="font-size: 14px; font-weight: 400; color: #B6B6BE">{{c.b}}</span></span><span><span style="font-size: 14px; font-weight: 400; color: #B6B6BE">{{c.p}}</span> &nbsp;<strong style="font-weight: 700">{{c.v}}</strong></span></span><span style="display: block; height: 9px; margin-top: 5px; border-radius: 5px; background: #1A1A1E; color: #FFFFFF"><span style="display: block; width: {{c.w}}; height: 9px; border-radius: 5px; background: {{c.bg}}; transition: width .8s cubic-bezier(.2,.9,.3,1)"></span></span></span></div></sc-for></div>
+<nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #0D0D0F; border-top: 1px solid #2B2B30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 8px 8px; box-sizing: border-box; font-size: 13px; font-weight: 600; text-align: center; color: #FFFFFF">
+<a href="BlackMain.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #B6B6BE"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM9.5 20.5V14h5v6.5"></path></svg>Today</a><a href="BlackReports.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #5FD3A8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg>Reports</a>
+<a href="Voice.dc.html" aria-label="Add an expense" style="justify-self: center; width: 60px; height: 60px; margin-top: -26px; border-radius: 22px; background: #FFD23F; display: flex; align-items: center; justify-content: center; color: #0E1630"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E1630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+<a href="BlackAccounts.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #B6B6BE"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2.5 2.5 0 0 0 2.5 2.5H20V8H6.5M16 13.8v.01"></path></svg>Accounts</a><a href="BlackGoals.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #B6B6BE"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h12l-2.5 4L18 13H6"></path></svg>Goals</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 'Week', up: true, s: -1, v: 0 }; }
+  componentDidMount() { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.go('Week'); }
+  componentWillUnmount() { clearTimeout(this.w); }
+  go(t) { this.setState({ t, up: false, s: -1, v: this.state.v + 1 }); clearTimeout(this.w); this.w = setTimeout(() => this.setState({ up: true }), 160); }
+  renderVals() {
+    const s = this.state, f = (n) => n.toLocaleString('en-IN'), C = { Groceries: ['বাজার', '#1B6FBF', 'M3 4h2.5l2.2 11h10l2-8H6.5M9 19.5v.01M17 19.5v.01'], Food: ['খাবার', '#C9500F', 'M7 3v7a2.5 2.5 0 0 1-3 0V3M5.5 10.5V21M18 21v-7h-3V8c0-3 1.5-5 3-5z'], Transport: ['যাতায়াত', '#0B7A5E', 'M7 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 17h5l3-8h-3M15 9l3 8M6 10h4'], Bills: ['বিল', '#6B47D1', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5'], Shopping: ['কেনাকাটা', '#C42873', 'M5 8h14l1 12.5H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1'] };
+    const X = { Day: ['Today, 22 December', '35% less', [['Morning', 80, [0, 0, 80, 0, 0]], ['Midday', 350, [0, 250, 0, 100, 0]], ['Evening', 640, [640, 0, 0, 0, 0]]], [['Groceries', 640], ['Food', 250], ['Bills', 100], ['Transport', 80]]],
+      Week: ['16 to 22 December', '8% less', [['Wed', 900, [0, 600, 300, 0, 0]], ['Thu', 1350, [1080, 250, 20, 0, 0]], ['Fri', 2100, [1700, 300, 100, 0, 0]], ['Sat', 760, [0, 500, 260, 0, 0]], ['Sun', 1180, [0, 0, 180, 1000, 0]], ['Mon', 1650, [0, 250, 300, 0, 1100]], ['Tue', 1070, [640, 250, 80, 100, 0]]], [['Groceries', 3420], ['Food', 2150], ['Transport', 1240], ['Bills', 1100], ['Shopping', 1100]]],
+      Month: ['1 to 22 December', 'Saved 16,540', [['1–7', 8900, [2400, 1700, 800, 4000, 0]], ['8–14', 9650, [3760, 2500, 1490, 0, 1900]], ['15–21', 8840, [3000, 2250, 1590, 900, 1100]], ['22', 1070, [640, 250, 80, 100, 0]]], [['Groceries', 9800], ['Food', 6700], ['Bills', 5000], ['Transport', 3960], ['Shopping', 3000]]] }[s.t];
+    const [range, note, bars, all] = X, sum = bars.reduce((a, b) => a + b[1], 0), max = Math.max(...bars.map((b) => b[1])), q = s.s >= 0 ? bars[s.s] : null, ab = s.v % 2 ? 'A' : 'B', K = Object.keys(C), cats = q ? q[2].map((v, i) => [K[i], v]).filter((z) => z[1]).sort((a, b) => b[1] - a[1]) : all, tot = q ? q[1] : sum;
+    return { range: q ? q[0] + ' only' : range, note: q ? Math.round(q[1] / sum * 100) + '% of total' : note, total: f(q ? q[1] : sum),
+      tabs: ['Day', 'Week', 'Month'].map((n) => ({ n, on: n === s.t, bg: n === s.t ? '#FFD23F' : '#1A1A1E', ink: n === s.t ? '#0E1630' : '#FFFFFF', pick: () => this.go(n) })),
+      head: q ? 'Where it went, ' + q[0] : 'Where it went', bw: bars.length > 4 ? '38px' : '56px', bm: bars.length > 4 ? '-19px' : '-28px',
+      cols: bars.map(([d, v, g], i) => { const on = s.s === i; return { d, v: f(v), label: d + ', ' + f(v) + ' taka', on, o: s.s < 0 || on ? 1 : .3, bg: on ? '#FFFFFF' : 'transparent', ink: on ? '#0E1630' : '#B6B6BE', pick: () => this.setState({ s: on ? -1 : i }),
+        seg: g.map((x, j) => ({ x, c: C[K[j]][1], h: (s.up ? x / max * 134 : 0).toFixed(1) + 'px', tr: s.up ? 'height .5s ' + (i * 60 + j * 110) + 'ms cubic-bezier(.3,1.200,.5,1)' : 'none' })).filter((z) => z.x) }; }),
+      cats: cats.map(([n, v], i) => ({ n, b: C[n][0], bg: C[n][1], icon: C[n][2], v: f(v), p: Math.round(v / tot * 100) + '%', w: (s.up ? v / cats[0][1] * 100 : 0).toFixed(1) + '%', in: 'row' + ab + ' .45s ' + (.15 + i * .07).toFixed(2) + 's backwards', pop: 'pop' + ab + ' .5s ' + (.25 + i * .07).toFixed(2) + 's backwards' })) };
+  }
+}
+</script>
+</body>
+</html>

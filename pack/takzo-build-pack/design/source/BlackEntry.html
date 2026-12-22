@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expense details, full black</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B79CFF;text-decoration:none}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}}
+@keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input::placeholder{color:#B6B6BE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #000000; color: #FFFFFF; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<div style="padding: 44px 20px 0; display: flex; align-items: center; gap: 12px; color: #FFFFFF">
+<a href="BlackEntries.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #1A1A1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 700; line-height: 1.15">Shwapno</h1><a href="BlackTypeIn.dc.html" aria-label="Edit" style="width: 44px; height: 44px; border-radius: 14px; background: #1A1A1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"></path></svg></a></div>
+<div style="margin: 18px 20px 0; padding: 24px; border-radius: 28px; background: #E3F1FF; color: #0B3A66; display: flex; justify-content: space-between; align-items: center; animation: rise .5s"><div style="display: flex; flex-direction: column"><strong style="font-size: 50px; font-weight: 700; line-height: 1.05">Tk 640</strong><span style="font-size: 17px">Groceries</span></div><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B5394" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10l2-8H6.5M9 19.5v.01M17 19.5v.01"></path></svg></div>
+<div style="padding: 10px 20px 0; font-size: 17px"><div style="display: flex; justify-content: space-between; gap: 16px; min-height: 48px; align-items: center; border-bottom: 1px solid #2B2B30"><span style="color: #B6B6BE">When</span><strong style="font-weight: 600; text-align: right">Today, 6:42 PM</strong></div><div style="display: flex; justify-content: space-between; gap: 16px; min-height: 48px; align-items: center; border-bottom: 1px solid #2B2B30"><span style="color: #B6B6BE">Paid with</span><strong style="font-weight: 600; text-align: right">Prime card ··8890</strong></div><div style="display: flex; justify-content: space-between; gap: 16px; min-height: 48px; align-items: center; border-bottom: 1px solid #2B2B30"><span style="color: #B6B6BE">Card limit left</span><strong style="font-weight: 600; text-align: right">Tk 64,000</strong></div><div style="display: flex; justify-content: space-between; gap: 16px; min-height: 48px; align-items: center; border-bottom: 1px solid #2B2B30"><span style="color: #B6B6BE">Added</span><strong style="font-weight: 600; text-align: right">Automatically from SMS</strong></div></div>
+<div style="margin: 18px 20px 0"><h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">The message I read</h2><div style="padding: 14px 16px; border-radius: 18px 18px 18px 4px; background: #1A1A1E; font-size: 16px; line-height: 1.5; color: #FFFFFF">You have transacted BDT 640.00 at SHWAPNO on 22/12/2026 18:42 using Card# *8890.</div></div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button type="button" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; border-radius: 18px; border: 0; background: #1A1A1E; color: #FFFFFF; font-size: 18px; font-weight: 700; font-size: 16px">Not an expense</button><button type="button" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; border-radius: 18px; border: 0; background: #FFE3E3; color: #A61B1B; font-size: 18px; font-weight: 700; font-size: 16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A61B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13.5h9l1-13.5M10.5 11v5.5M13.5 11v5.5"></path></svg>Delete</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

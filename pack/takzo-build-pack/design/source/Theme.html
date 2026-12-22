@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App colours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2447E8;text-decoration:none}a:hover{color:#1733B4}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.s{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:10px 0 0;border-radius:9px;outline-offset:6px}
+.s::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border:5px solid #FFFFFF;border-radius:50%;background:currentColor;box-shadow:0 2px 8px rgba(14,22,48,.4)}
+.s::-moz-range-thumb{width:24px;height:24px;border:5px solid #FFFFFF;border-radius:50%;background:currentColor;box-shadow:0 2px 8px rgba(14,22,48,.4)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FFFFFF; color: #0E1630; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<div style="padding: 42px 20px 0; display: flex; align-items: center; gap: 12px"><a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #EDF0F7; color: #0E1630; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 700; line-height: 1.15">App colours <span lang="bn" style="font-size: 17px; font-weight: 400; color: #5A6379">অ্যাপের রঙ</span></h1></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 100px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><sc-for list="{{pages}}" as="p" hint-placeholder-count="4"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="padding: 0; border: 0; background: none; color: #0E1630; transform: {{p.m}}; transition: transform .35s cubic-bezier(.3,1.600,.5,1)"><span style="position: relative; display: block; height: 128px; box-sizing: border-box; border: 3px solid {{p.bd}}; border-radius: 18px; background: #FFFFFF; overflow: hidden"><span style="position: absolute; left: 0; right: 0; top: 0; height: 62px; background: {{p.c}}; transition: background .3s; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg></span><span style="position: absolute; left: 8px; top: 72px; width: 58px; height: 6px; border-radius: 3px; background: #DCE1EC"></span><span style="position: absolute; left: 8px; top: 84px; width: 44px; height: 6px; border-radius: 3px; background: #DCE1EC"></span><span style="position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center"><span style="width: 40px; height: 14px; border-radius: 7px; background: {{p.c}}; transition: background .3s"></span></span></span><span style="display: inline-block; margin-top: 6px; padding: 1px 10px; border-radius: 11px; background: {{p.lb}}; color: {{p.li}}; font-size: 15px; font-weight: 600">{{p.n}}</span></button></sc-for></div>
+<h2 style="position: absolute; left: 20px; top: 276px; margin: 0; font-size: 18px; font-weight: 700">Ready themes <span lang="bn" style="font-size: 15px; font-weight: 400; color: #5A6379">তৈরি থিম</span></h2>
+<div style="position: absolute; left: 12px; right: 12px; top: 306px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))"><sc-for list="{{themes}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="padding: 0; border: 0; background: none; color: #0E1630; font-size: 14px; font-weight: {{t.w}}"><span style="display: block; width: 52px; height: 52px; box-sizing: border-box; margin: 0 auto 4px; border: 3px solid {{t.bd}}; border-radius: 50%; padding: 3px; transform: {{t.m}}; transition: transform .5s cubic-bezier(.3,1.300,.5,1)"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display: block"><path d="M20 20V0A20 20 0 0 0 0 20z" fill="{{t.a}}"></path><path d="M20 20h20A20 20 0 0 0 20 0z" fill="{{t.b}}"></path><path d="M20 20H0a20 20 0 0 0 20 20z" fill="{{t.c}}"></path><path d="M20 20v20a20 20 0 0 0 20-20z" fill="{{t.d}}"></path></svg></span>{{t.n}}</button></sc-for></div>
+<div style="position: absolute; left: 16px; right: 16px; top: 396px; height: 350px; box-sizing: border-box; padding: 14px 16px; border-radius: 26px; background: #F3F5FA"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; flex: none; border-radius: 13px; background: {{cur}}; display: flex; align-items: center; justify-content: center; transition: background .2s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.500 6.500 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 9.500 12 3 12 3zM9 15a3 3 0 0 0 3 3"></path></svg></span><span style="flex: 1; line-height: 1.2"><strong style="font-size: 18px; font-weight: 700">Your own colour <span lang="bn" style="font-size: 15px; font-weight: 400; color: #5A6379">নিজের রঙ</span></strong><br><span style="font-size: 15px; color: #5A6379">{{forWhat}}</span></span></div>
+<div style="display: flex; justify-content: space-between; margin: 12px -3px 0"><sc-for list="{{dots}}" as="d" hint-placeholder-count="7"><button type="button" aria-label="{{d.n}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="width: 44px; height: 44px; padding: 4px; border: 0; border-radius: 50%; background: {{d.ring}}; display: flex"><span style="flex: 1; border: 3px solid #F3F5FA; border-radius: 50%; background: {{d.c}}"></span></button></sc-for></div>
+<label for="hue" style="display: block; margin-top: 18px; font-size: 16px; font-weight: 600">Colour <span lang="bn" style="font-size: 14px; font-weight: 400; color: #5A6379">রঙ</span></label><input id="hue" class="s" type="range" min="0" max="359" value="{{h}}" onChange="{{setH}}" style="background: linear-gradient(90deg, #E03030, #C79A00, #2FA84F, #1499B8, #3B62E8, #9A3BE0, #D92B8C, #E03030); color: {{cur}}">
+<label for="dark" style="display: block; margin-top: 18px; font-size: 16px; font-weight: 600">Light to dark <span lang="bn" style="font-size: 14px; font-weight: 400; color: #5A6379">হালকা থেকে গাঢ়</span></label><input id="dark" class="s" type="range" min="0" max="100" value="{{k}}" onChange="{{setK}}" style="background: {{ramp}}; color: {{cur}}">
+<button type="button" role="switch" aria-checked="{{all}}" onClick="{{toggle}}" style="width: 100%; height: 48px; margin-top: 12px; padding: 0; border: 0; background: none; color: #0E1630; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; text-align: left"><span>Same colour everywhere <span lang="bn" style="font-size: 14px; font-weight: 400; color: #5A6379">সব এক রঙ</span></span><span style="position: relative; width: 52px; height: 30px; flex: none; border-radius: 15px; background: {{tg}}; transition: background .2s"><span style="position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; transform: {{knob}}; transition: transform .2s"></span></span></button></div>
+<button type="button" onClick="{{save}}" style="position: absolute; left: 16px; right: 16px; bottom: 24px; height: 56px; border: 0; border-radius: 18px; background: {{cur}}; color: #FFFFFF; font-size: 18px; font-weight: 700; transition: background .3s">{{saveLabel}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 0, all: false, theme: 0, saved: false, c: this.T()[0].c }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  // each colour is [hue, darkness]; mix() always keeps white text readable on it
+  T() { return [['Colourful', [[258, 14], [163, 12], [333, 12], [18, 8]]], ['Ocean', [[205, 20], [186, 10], [226, 20], [170, 30]]], ['Sunset', [[345, 10], [18, 5], [300, 35], [38, 10]]], ['Forest', [[150, 35], [95, 20], [175, 45], [45, 30]]], ['Night', [[228, 100], [258, 85], [205, 90], [330, 88]]]].map(([n, c]) => ({ n, c })); }
+  mix([h, k]) {
+    const S = .82 - k * .0045, rgb = (l) => [0, 8, 4].map((n) => { const q = (n + h / 30) % 12, a = S * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(q - 3, 9 - q, 1)); });
+    const lum = (l) => rgb(l).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+    let l = .62; while (1.05 / (lum(l) + .05) < 4.8) l -= .01;
+    return '#' + rgb(l * (1 - k * .0072)).map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  put(v) { const s = this.state; this.setState({ c: s.c.map((o, i) => s.all || i === s.sel ? v : o), theme: -1, saved: false }); }
+  renderVals() {
+    const s = this.state, [h, k] = s.c[s.sel], cur = this.mix([h, k]), N = ['Today', 'Reports', 'Accounts', 'Goals'], I = ['M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM9.5 20.5V14h5v6.5', 'M5 20v-7M12 20V4M19 20v-11', 'M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2.5 2.5 0 0 0 2.5 2.5H20V8H6.5M16 13.8v.01', 'M6 21V4M6 5h12l-2.5 4L18 13H6'], O = '#0E1630';
+    return { h, k, cur, all: s.all, tg: s.all ? cur : '#8791A8', knob: s.all ? 'translate(22px, 0px)' : 'translate(0px, 0px)', forWhat: s.all ? 'For all pages' : 'For the ' + N[s.sel] + ' page',
+      ramp: 'linear-gradient(90deg, ' + this.mix([h, 0]) + ', ' + this.mix([h, 50]) + ', ' + this.mix([h, 100]) + ')', saveLabel: s.saved ? 'Saved!' : 'Save my theme · সেভ করুন',
+      pages: N.map((n, i) => { const on = s.all || i === s.sel; return { n, on, icon: I[i], c: this.mix(s.c[i]), bd: on ? O : '#DCE1EC', m: i === s.sel ? 'translateY(-4px)' : 'translateY(0px)', lb: on ? O : 'transparent', li: on ? '#FFFFFF' : O, pick: () => this.setState({ sel: i }) }; }),
+      themes: this.T().map((t, i) => { const m = t.c.map((x) => this.mix(x)), on = s.theme === i; return { n: t.n, on, a: m[0], b: m[1], c: m[2], d: m[3], w: on ? 700 : 500, bd: on ? O : 'transparent', m: on ? 'rotate(90deg)' : 'rotate(0deg)', pick: () => this.setState({ c: t.c, theme: i, all: false, saved: false }) }; }),
+      dots: [['Red', 0, 8], ['Orange', 18, 8], ['Green', 150, 15], ['Teal', 186, 10], ['Blue', 215, 10], ['Purple', 258, 14], ['Black', 228, 100]].map(([n, a, b]) => ({ n, c: this.mix([a, b]), on: a === h && b === k, ring: a === h && b === k ? O : 'transparent', pick: () => this.put([a, b]) })),
+      setH: (e) => this.put([+e.target.value, k]), setK: (e) => this.put([h, +e.target.value]),
+      toggle: () => this.setState({ all: !s.all, c: s.all ? s.c : s.c.map(() => s.c[s.sel]), theme: s.all ? s.theme : -1, saved: false }),
+      save: () => { this.setState({ saved: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ saved: false }), 2500); } };
+  }
+}
+</script>
+</body>
+</html>

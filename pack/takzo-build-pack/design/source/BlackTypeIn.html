@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add by typing, full black</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B79CFF;text-decoration:none}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}}
+@keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input::placeholder{color:#B6B6BE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #000000; color: #FFFFFF; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<div style="padding: 44px 20px 0; display: flex; align-items: center; gap: 12px; color: #FFFFFF">
+<a href="Voice.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #1A1A1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 700; line-height: 1.15">Add by hand</h1></div>
+<div style="margin: 16px 20px 0; padding: 4px; border-radius: 16px; background: #1A1A1E; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; color: #FFFFFF">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="height: 44px; border: 0; border-radius: 13px; background: {{k.bg}}; color: #FFFFFF; font-weight: 600; transition: background .2s">{{k.n}}</button></sc-for></div>
+<div style="text-align: center; padding: 22px 20px 16px"><span style="font-size: 62px; font-weight: 700; line-height: 1">Tk {{amt}}</span></div>
+<sc-if value="{{showCats}}" hint-placeholder-val="{{true}}"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 20px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height: 72px; padding: 0; border-radius: 16px; border: 2px solid {{c.line}}; background: {{c.bg}}; color: {{c.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 600; transition: border-color .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>{{c.n}}</button></sc-for></div></sc-if>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 28px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" onClick="{{nextAcct}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid #3A3A40; border-radius: 16px; background: #0D0D0F; color: #FFFFFF; text-align: left"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B79CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2.5 2.5 0 0 0 2.5 2.5H20V8H6.5M16 13.8v.01"></path></svg><span style="flex: 1">{{acctLabel}} <strong style="font-weight: 700">{{acct}}</strong></span><span style="color: #B79CFF; font-weight: 600">Change</span></button>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" aria-label="{{k.label}}" onClick="{{k.press}}" style="height: 50px; border: 0; border-radius: 14px; background: #1A1A1E; color: #FFFFFF; font-size: 24px; font-weight: 600">{{k.n}}</button></sc-for></div>
+<a href="BlackMain.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; border-radius: 18px; border: 0; background: #5B2BC9; color: #FFFFFF; font-size: 18px; font-weight: 700; ">Save</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { a: '120', kind: 'Spent', cat: 'Food', w: 0 }; }
+  renderVals() {
+    const s = this.state, wallets = ['Cash', 'bKash', 'BRAC Bank', 'Prime card'];
+    const cats = [['Food', 'M7 3v7a2.5 2.5 0 0 1-3 0V3M5.5 10.5V21M18 21v-7h-3V8c0-3 1.5-5 3-5z', '#FFE9DC', '#A33C06'], ['Groceries', 'M3 4h2.5l2.2 11h10l2-8H6.5M9 19.5v.01M17 19.5v.01', '#E3F1FF', '#0B5394'], ['Transport', 'M7 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 17h5l3-8h-3M15 9l3 8M6 10h4', '#FFF3C9', '#7A5600'], ['Bills', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5', '#ECE7FF', '#4B35A8'], ['Shopping', 'M5 8h14l1 12.5H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1', '#FFE3EE', '#A3195B'], ['Health', 'M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z', '#FFE3E3', '#A61B1B'], ['Family', 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.5a6.5 6.5 0 0 1 3.5 5.5', '#DDF5F0', '#0B5F52'], ['Other', 'M6 12v.01M12 12v.01M18 12v.01', '#EDF0F7', '#3B4560']];
+    const press = (k) => () => this.setState((o) => { if (k === '⌫') return { a: o.a.slice(0, -1) }; if (o.a.replace('.', '').length > 6 || (k === '.' && o.a.includes('.'))) return null; return { a: (o.a === '0' && k !== '.' ? '' : o.a) + k }; });
+    const p = (s.a || '0').split('.');
+    return { amt: Number(p[0] || 0).toLocaleString('en-IN') + (p.length > 1 ? '.' + p[1] : ''), acct: wallets[s.w], acctLabel: s.kind === 'Received' ? 'Into' : 'From', nextAcct: () => this.setState({ w: (s.w + 1) % 4 }), showCats: s.kind === 'Spent',
+      kinds: ['Spent', 'Received', 'Moved'].map((n) => ({ n, on: s.kind === n, bg: s.kind === n ? '#3D3D45' : '#1A1A1E', pick: () => this.setState({ kind: n }) })),
+      cats: cats.map(([n, icon, bg, ink]) => ({ n, icon, bg, ink, on: s.cat === n, line: s.cat === n ? ink : bg, pick: () => this.setState({ cat: n }) })),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map((n) => ({ n, label: n === '⌫' ? 'Delete last digit' : n, press: press(n) })) };
+  }
+}
+</script>
+</body>
+</html>

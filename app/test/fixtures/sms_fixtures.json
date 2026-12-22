@@ -1,0 +1,264 @@
+{
+  "note": "All messages are made up. They follow the pattern of real ones. Expected values come from running reference/sms_parser.js with now = 2026-12-22 20:00.",
+  "sms": [
+    {
+      "sender": "bKash",
+      "text": "You have received deposit from NRBC Bank of Tk 500.00. Fee Tk 0.00. Balance Tk 1,320.00. TrxID ABC1DEF2GH at 22/12/2026 13:20",
+      "why": "bank to wallet, not spending",
+      "expected": {
+        "amount": 500,
+        "fee": 0,
+        "trx": "ABC1DEF2GH",
+        "src": "sms",
+        "chk": false,
+        "to": "bKash",
+        "note": "Bank to wallet",
+        "cat": "other",
+        "d": "2026-12-22",
+        "t": "13:20",
+        "bal": 1320,
+        "acct": "NRBC Bank",
+        "kind": "transfer",
+        "balOf": "bKash"
+      }
+    },
+    {
+      "sender": "BRAC-BANK",
+      "text": "Tk 2,000.00 withdrawn from A/C **2201 from GULSHAN ATM on 21-12-2026 05:10 PM. Balance Tk 18,400.00",
+      "why": "cash withdrawal, not spending",
+      "expected": {
+        "amount": 2000,
+        "fee": 0,
+        "trx": "",
+        "src": "sms",
+        "chk": false,
+        "to": "Cash",
+        "note": "GULSHAN ATM",
+        "cat": "other",
+        "d": "2026-12-21",
+        "t": "17:10",
+        "bal": 18400,
+        "acct": "BRAC Bank ··2201",
+        "kind": "transfer",
+        "balOf": "BRAC Bank ··2201"
+      }
+    },
+    {
+      "sender": "PRIME BANK",
+      "text": "You have transacted BDT 640.00 at SHWAPNO on 22/12/2026 18:42 using Card# *8890. Available limit BDT 64,000.00",
+      "why": "card purchase",
+      "expected": {
+        "amount": 640,
+        "fee": 0,
+        "trx": "",
+        "src": "sms",
+        "chk": false,
+        "to": "",
+        "note": "SHWAPNO",
+        "cat": "groceries",
+        "d": "2026-12-22",
+        "t": "18:42",
+        "acct": "Prime Bank ··8890",
+        "kind": "expense",
+        "balOf": ""
+      }
+    },
+    {
+      "sender": "bKash",
+      "text": "Payment Tk 250.00 to LUNCH BOX RESTAURANT successful. Fee Tk 0.00. Balance Tk 1,070.00. TrxID ABC9DEF8GH at 22/12/2026 13:20",
+      "why": "wallet payment",
+      "expected": {
+        "amount": 250,
+        "fee": 0,
+        "trx": "ABC9DEF8GH",
+        "src": "sms",
+        "chk": false,
+        "to": "",
+        "note": "LUNCH BOX RESTAURANT",
+        "cat": "food",
+        "d": "2026-12-22",
+        "t": "13:20",
+        "bal": 1070,
+        "acct": "bKash",
+        "kind": "expense",
+        "balOf": "bKash"
+      }
+    },
+    {
+      "sender": "bKash",
+      "text": "Send Money Tk 700.00 to 017XXXXXX11 successful. Fee Tk 5.00. Balance Tk 365.00. TrxID QWE1RTY2UI at 21/12/2026 20:15",
+      "why": "ask what it was for",
+      "expected": {
+        "amount": 700,
+        "fee": 5,
+        "trx": "QWE1RTY2UI",
+        "src": "sms",
+        "chk": true,
+        "to": "",
+        "note": "To 017XXXXXX11",
+        "cat": "people",
+        "d": "2026-12-21",
+        "t": "20:15",
+        "bal": 365,
+        "acct": "bKash",
+        "kind": "expense",
+        "balOf": "bKash"
+      }
+    },
+    {
+      "sender": "bKash",
+      "text": "Your bKash verification code is 123456. Never share your OTP or PIN.",
+      "why": "must be ignored",
+      "expected": {
+        "skip": "otp"
+      }
+    },
+    {
+      "sender": "BRAC-BANK",
+      "text": "BDT 3,000.00 credited to A/C **2201 on 20-12-2026 17:40. Balance Tk 20,400.00",
+      "why": "ask what it is",
+      "expected": {
+        "amount": 3000,
+        "fee": 0,
+        "trx": "",
+        "src": "sms",
+        "chk": true,
+        "to": "",
+        "note": "Received",
+        "cat": "received",
+        "d": "2026-12-20",
+        "t": "17:40",
+        "bal": 20400,
+        "acct": "BRAC Bank ··2201",
+        "kind": "income",
+        "balOf": "BRAC Bank ··2201"
+      }
+    },
+    {
+      "sender": "EBL",
+      "text": "USD 12.00 spent at SPOTIFY using card *4321 on 20/12/2026",
+      "why": "foreign currency, ask",
+      "expected": {
+        "skip": "usd"
+      }
+    },
+    {
+      "sender": "",
+      "text": "Dhaka mela offer! 50% discount this week only",
+      "why": "not a money message",
+      "expected": {
+        "skip": "unknown"
+      }
+    }
+  ],
+  "spokenOrTyped": [
+    {
+      "text": "rickshaw 80",
+      "expected": {
+        "amount": 80,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-22",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "expense",
+        "acct": "Cash",
+        "cat": "transport",
+        "note": "rickshaw"
+      }
+    },
+    {
+      "text": "রিকশা ৮০ টাকা",
+      "expected": {
+        "amount": 80,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-22",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "expense",
+        "acct": "Cash",
+        "cat": "transport",
+        "note": "রিকশা"
+      }
+    },
+    {
+      "text": "lunch 250 bKash",
+      "expected": {
+        "amount": 250,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-22",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "expense",
+        "acct": "bKash",
+        "cat": "food",
+        "note": "lunch"
+      }
+    },
+    {
+      "text": "গতকাল বাজার ১,২০০",
+      "expected": {
+        "amount": 1200,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-21",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "expense",
+        "acct": "Cash",
+        "cat": "groceries",
+        "note": "বাজার"
+      }
+    },
+    {
+      "text": "salary 45,000 received",
+      "expected": {
+        "amount": 45000,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-22",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "income",
+        "acct": "Cash",
+        "cat": "salary",
+        "note": "salary received"
+      }
+    },
+    {
+      "text": "tea 20",
+      "expected": {
+        "amount": 20,
+        "fee": 0,
+        "trx": "",
+        "src": "typed",
+        "chk": false,
+        "to": "",
+        "d": "2026-12-22",
+        "t": "20:00",
+        "balOf": "",
+        "kind": "expense",
+        "acct": "Cash",
+        "cat": "food",
+        "note": "tea"
+      }
+    }
+  ]
+}

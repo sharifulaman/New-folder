@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All entries, full black</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#B79CFF;text-decoration:none}a:hover{color:#FFFFFF}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}}
+@keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input::placeholder{color:#B6B6BE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #000000; color: #FFFFFF; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<div style="padding: 44px 20px 0; display: flex; align-items: center; gap: 12px; color: #FFFFFF">
+<a href="BlackReports.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: #1A1A1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-size: 24px; font-weight: 700; line-height: 1.15">All entries</h1></div>
+<div style="position: relative; margin: 16px 20px 0"><label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search entries</label><span style="position: absolute; left: 14px; top: 13px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B6B6BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.5 4.5"></path></svg></span><input id="q" type="text" value="{{q}}" onChange="{{type}}" placeholder="Search shop, amount or bank" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px 0 46px; border: 1.5px solid #3A3A40; border-radius: 16px; background: #0D0D0F; color: #FFFFFF; font: inherit; font-size: 17px"></div>
+<div style="display: flex; gap: 8px; padding: 12px 20px 0"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 14px; border: 0; background: {{c.bg}}; color: {{c.ink}}; font-weight: 600; transition: background .2s">{{c.n}}</button></sc-for></div>
+<div style="position: absolute; left: 0; right: 0; top: 212px; bottom: 0; overflow-y: auto; box-sizing: border-box; padding: 0 20px 24px"><sc-for list="{{days}}" as="d" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; margin-top: 12px; padding-bottom: 2px; font-size: 16px; font-weight: 600"><span>{{d.n}}</span><span>{{d.sum}}</span></div>
+<sc-for list="{{d.items}}" as="r" hint-placeholder-count="4"><a href="BlackEntry.dc.html" style="display: flex; align-items: center; gap: 12px; height: 60px; color: #FFFFFF; animation: rise .4s backwards"><span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: {{r.bg}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{r.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 17px">{{r.t}}</span><span style="font-size: 14px; color: #B6B6BE">{{r.s}}</span></span><strong style="font-weight: 700; font-size: 18px; color: {{r.col}}">{{r.a}}</strong></a></sc-for></sc-for>
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}"><p style="margin: 40px 0; text-align: center; font-size: 17px; color: #B6B6BE">No entries match that.</p></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 'All', q: '' }; }
+  renderVals() {
+    const s = this.state, q = s.q.toLowerCase(), all = [["Today", [{"t": "Shwapno", "s": "Prime card \u00b7 SMS", "a": "640", "k": "Spent", "icon": "M3 4h2.5l2.2 11h10l2-8H6.5M9 19.5v.01M17 19.5v.01", "bg": "#E3F1FF", "ink": "#0B5394", "col": "#FFFFFF"}, {"t": "Lunch", "s": "bKash \u00b7 SMS", "a": "250", "k": "Spent", "icon": "M7 3v7a2.5 2.5 0 0 1-3 0V3M5.5 10.5V21M18 21v-7h-3V8c0-3 1.5-5 3-5z", "bg": "#FFE9DC", "ink": "#A33C06", "col": "#FFFFFF"}, {"t": "BRAC Bank to bKash", "s": "Your own money, not counted", "a": "500", "k": "Moved", "icon": "M7 4L3.5 7.5 7 11M4 7.5h15M17 13l3.5 3.5L17 20M20 16.5H5", "bg": "#EDF0F7", "ink": "#3B4560", "col": "#B6B6BE"}, {"t": "Mobile recharge", "s": "bKash \u00b7 SMS", "a": "100", "k": "Spent", "icon": "M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2", "bg": "#ECE7FF", "ink": "#4B35A8", "col": "#FFFFFF"}, {"t": "Rickshaw", "s": "Cash \u00b7 voice", "a": "80", "k": "Spent", "icon": "M7 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 17h5l3-8h-3M15 9l3 8M6 10h4", "bg": "#FFF3C9", "ink": "#7A5600", "col": "#FFFFFF"}]], ["Yesterday", [{"t": "Sent to family", "s": "bKash \u00b7 SMS", "a": "700", "k": "Spent", "icon": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.5a6.5 6.5 0 0 1 3.5 5.5", "bg": "#DDF5F0", "ink": "#0B5F52", "col": "#FFFFFF"}, {"t": "Aarong", "s": "Prime card \u00b7 SMS", "a": "950", "k": "Spent", "icon": "M5 8h14l1 12.5H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1", "bg": "#FFE3EE", "ink": "#A3195B", "col": "#FFFFFF"}, {"t": "ATM cash", "s": "Moved to Cash, not counted", "a": "2,000", "k": "Moved", "icon": "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 12v.01M17.5 12v.01", "bg": "#FFF3C9", "ink": "#7A5600", "col": "#B6B6BE"}]], ["Sunday", [{"t": "Received", "s": "BRAC Bank \u00b7 SMS", "a": "3,000", "k": "Received", "icon": "M12 4v14M6 12.5l6 6 6-6", "bg": "#DDF5E4", "ink": "#12693A", "col": "#FFFFFF"}]]];
+    const days = all.map(([n, items]) => { const f = items.filter((r) => (s.k === 'All' || r.k === s.k) && (r.t + r.s + r.a).toLowerCase().includes(q)), t = f.filter((r) => r.k === 'Spent').reduce((a, r) => a + Number(r.a.replace(',', '')), 0); return { n, items: f, sum: t ? 'Tk ' + t.toLocaleString('en-IN') : '' }; }).filter((d) => d.items.length);
+    return { q: s.q, type: (e) => this.setState({ q: e.target.value }), days, none: !days.length, chips: ['All', 'Spent', 'Received', 'Moved'].map((n) => ({ n, on: s.k === n, bg: s.k === n ? '#FFD23F' : '#1A1A1E', ink: s.k === n ? '#0E1630' : '#FFFFFF', pick: () => this.setState({ k: n }) })) };
+  }
+}
+</script>
+</body>
+</html>

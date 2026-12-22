@@ -1,0 +1,73 @@
+{
+  "pictures": [
+    {
+      "id": "tiger",
+      "name": "Tiger",
+      "nameBn": "বাঘ",
+      "defaultBackground": "#5B2BC9",
+      "svg": "assets/icons/tiger.svg"
+    },
+    {
+      "id": "shapla",
+      "name": "Shapla",
+      "nameBn": "শাপলা",
+      "defaultBackground": "#5B2BC9",
+      "svg": "assets/icons/shapla.svg"
+    },
+    {
+      "id": "rickshaw",
+      "name": "Rickshaw",
+      "nameBn": "রিকশা",
+      "defaultBackground": "#2447E8",
+      "svg": "assets/icons/rickshaw.svg"
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "nameBn": "পরিবার",
+      "defaultBackground": "#0E7F5F",
+      "svg": "assets/icons/family.svg"
+    },
+    {
+      "id": "bank",
+      "name": "Clay bank",
+      "nameBn": "মাটির ব্যাংক",
+      "defaultBackground": "#0E7F5F",
+      "svg": "assets/icons/bank.svg"
+    },
+    {
+      "id": "ilish",
+      "name": "Ilish",
+      "nameBn": "ইলিশ",
+      "defaultBackground": "#2447E8",
+      "svg": "assets/icons/ilish.svg"
+    },
+    {
+      "id": "doel",
+      "name": "Doel",
+      "nameBn": "দোয়েল",
+      "defaultBackground": "#8FD8F5",
+      "svg": "assets/icons/doel.svg"
+    },
+    {
+      "id": "cng",
+      "name": "CNG",
+      "nameBn": "সিএনজি",
+      "defaultBackground": "#D93A86",
+      "svg": "assets/icons/cng.svg"
+    }
+  ],
+  "backgrounds": {
+    "purple": "#5B2BC9",
+    "blue": "#2447E8",
+    "green": "#0E7F5F",
+    "pink": "#D93A86",
+    "sky": "#8FD8F5",
+    "mint": "#7CF2B4",
+    "black": "#1B2033"
+  },
+  "default": {
+    "picture": "tiger",
+    "background": "purple"
+  }
+}

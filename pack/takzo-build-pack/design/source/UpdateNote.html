@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Update notification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2447E8;text-decoration:none}a:hover{color:#1733B4}
+button{font:inherit;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes draw{from{stroke-dashoffset:100}}
+@keyframes drop{0%{opacity:0;transform:translateY(-70px)}15%{opacity:1}55%{transform:translateY(0)}75%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes tile{0%{opacity:0;transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.080) rotate(3deg)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes jump{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-10px)}86%{transform:translateY(0)}92%{transform:translateY(-4px)}}
+@keyframes nodd{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}85%{transform:rotate(5deg)}}
+@keyframes earL{0%,40%,56%,100%{transform:rotate(0)}48%{transform:rotate(-14deg)}}
+@keyframes earR{0%,44%,60%,100%{transform:rotate(0)}52%{transform:rotate(14deg)}}
+@keyframes blink{0%,24%,30%,34%,40%,100%{transform:scaleY(1)}27%,37%{transform:scaleY(.1)}}
+@keyframes bloom{from{transform:scale(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lean{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+@keyframes buzz{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.250) rotate(-6deg)}90%{transform:scale(1.100) rotate(5deg)}}
+@keyframes coin{0%{transform:translateY(-14px)}45%,70%{transform:translateY(0)}100%{transform:translateY(24px)}}
+@keyframes swim{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.500px)}}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(.88) rotate(-4deg)}70%{transform:scale(1.070) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(.88) rotate(4deg)}70%{transform:scale(1.070) rotate(-2deg)}100%{transform:scale(1)}}
+@keyframes hop{0%,100%{transform:translateY(0)}20%{transform:translateY(-14px)}40%{transform:translateY(0)}55%{transform:translateY(-8px)}70%{transform:translateY(0)}}
+@keyframes note{from{opacity:0;transform:translateY(-80px) scale(.94)}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1630; color: #FFFFFF; font-family: 'Anek Bangla', system-ui, sans-serif; font-size: 16px; line-height: 1.3">
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0"><circle cx="330" cy="120" r="210" fill="#2A1A66"></circle><circle cx="40" cy="760" r="240" fill="#1C2748"></circle></svg>
+<div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center"><strong style="display: block; font-size: 82px; font-weight: 600; line-height: 1">9:15</strong><span style="font-size: 18px; color: #C9D0E0">Friday, 1 January</span></div>
+<div style="position: absolute; left: 14px; right: 14px; top: 262px; padding: 16px; border-radius: 28px; background: #FFFFFF; color: #0E1630; animation: note .7s .5s cubic-bezier(.2,1.200,.4,1) backwards"><div style="display: flex; gap: 12px"><span style="flex: none; animation: ring 1s 1.200s ease-in-out"><span style="display: block; width: 52px; height: 52px; border-radius: 12.2px; background: #5B2BC9; overflow: hidden; "><svg width="52" height="52" viewBox="0 0 108 108" aria-hidden="true" style="display: block"><g style="transform-box: view-box; transform-origin: 54px 100px; animation: nodd 3.600s ease-in-out infinite"><g style="transform-box: view-box; transform-origin: 28px 42px; animation: earL 3.600s ease-in-out infinite"><circle cx="24" cy="32" r="16" fill="#FF9D2E"></circle><circle cx="24" cy="32" r="8.500" fill="#7A2E12"></circle></g><g style="transform-box: view-box; transform-origin: 80px 42px; animation: earR 3.600s ease-in-out infinite"><circle cx="84" cy="32" r="16" fill="#FF9D2E"></circle><circle cx="84" cy="32" r="8.500" fill="#7A2E12"></circle></g>
+<path d="M54 19C82 19 97 38 97 61c0 24-20 38-43 38S11 85 11 61C11 38 26 19 54 19z" fill="#FF9D2E"></path><path d="M13 74c4 16 20 25 41 25s37-9 41-25c-6-5-14-6-20-2c-6-9-14-11-21-11s-15 2-21 11c-6-4-14-3-20 2z" fill="#FFFFFF"></path>
+<path d="M11 57l13 4M12 69l12 1M97 57l-13 4M96 69l-12 1" stroke="#0E1630" stroke-width="5" stroke-linecap="round"></path><path d="M25 45l6-9M83 45l-6-9" stroke="#0E1630" stroke-width="5" stroke-linecap="round"></path>
+<g transform="translate(34.70 16.56) scale(0.36)" fill="none" stroke="#0E1630" stroke-width="14" stroke-linecap="round"><path d="M29 38C29 20 50 20 50 38V67C50 90 81 90 81 68"></path><path d="M26 53H66"></path></g>
+<g style="transform-box: view-box; transform-origin: 54px 59px; animation: blink 3.600s linear infinite"><ellipse cx="35" cy="59" rx="6.500" ry="7.500" fill="#0E1630"></ellipse><ellipse cx="73" cy="59" rx="6.500" ry="7.500" fill="#0E1630"></ellipse><circle cx="37.500" cy="56" r="2.400" fill="#FFFFFF"></circle><circle cx="75.500" cy="56" r="2.400" fill="#FFFFFF"></circle></g>
+<path d="M46 67h16c1 5-5 9-8 9s-9-4-8-9z" fill="#B0145A"></path><path d="M54 75v4M54 79c-3 6-11 6-14 1M54 79c3 6 11 6 14 1" fill="none" stroke="#0E1630" stroke-width="3.500" stroke-linecap="round"></path><path d="M49 85c2 6 8 6 10 0z" fill="#FF6F8F"></path></g></svg></span></span><span style="flex: 1; line-height: 1.3"><span style="display: flex; justify-content: space-between; font-size: 15px; color: #5A6379"><span>Takzo</span><span>now</span></span><strong style="display: block; font-size: 19px; font-weight: 700">A new update is ready</strong><span lang="bn" style="display: block; font-size: 16px; color: #5A6379">নতুন আপডেট এসেছে</span><span style="display: block; margin-top: 6px; font-size: 16px">Full black mode, 4 more icons and PDF reports. 18 MB.</span></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px"><a href="Update.dc.html" style="height: 48px; border-radius: 16px; background: #5B2BC9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">Update</a><button type="button" onClick="{{later}}" style="height: 48px; border: 0; border-radius: 16px; background: #EDF0F7; color: #0E1630; font-size: 17px; font-weight: 600">{{laterL}}</button></div></div>
+<div style="position: absolute; left: 14px; right: 14px; top: 500px; padding: 14px 16px; border-radius: 24px; background: #26314F; display: flex; align-items: center; gap: 12px; animation: note .7s .9s cubic-bezier(.2,1.200,.4,1) backwards"><span style="display: block; width: 44px; height: 44px; border-radius: 10.3px; background: #5B2BC9; overflow: hidden; "><svg width="44" height="44" viewBox="0 0 108 108" aria-hidden="true" style="display: block"><g><g><circle cx="24" cy="32" r="16" fill="#FF9D2E"></circle><circle cx="24" cy="32" r="8.500" fill="#7A2E12"></circle></g><g><circle cx="84" cy="32" r="16" fill="#FF9D2E"></circle><circle cx="84" cy="32" r="8.500" fill="#7A2E12"></circle></g>
+<path d="M54 19C82 19 97 38 97 61c0 24-20 38-43 38S11 85 11 61C11 38 26 19 54 19z" fill="#FF9D2E"></path><path d="M13 74c4 16 20 25 41 25s37-9 41-25c-6-5-14-6-20-2c-6-9-14-11-21-11s-15 2-21 11c-6-4-14-3-20 2z" fill="#FFFFFF"></path>
+<path d="M11 57l13 4M12 69l12 1M97 57l-13 4M96 69l-12 1" stroke="#0E1630" stroke-width="5" stroke-linecap="round"></path><path d="M25 45l6-9M83 45l-6-9" stroke="#0E1630" stroke-width="5" stroke-linecap="round"></path>
+<g transform="translate(34.70 16.56) scale(0.36)" fill="none" stroke="#0E1630" stroke-width="14" stroke-linecap="round"><path d="M29 38C29 20 50 20 50 38V67C50 90 81 90 81 68"></path><path d="M26 53H66"></path></g>
+<g><ellipse cx="35" cy="59" rx="6.500" ry="7.500" fill="#0E1630"></ellipse><ellipse cx="73" cy="59" rx="6.500" ry="7.500" fill="#0E1630"></ellipse><circle cx="37.500" cy="56" r="2.400" fill="#FFFFFF"></circle><circle cx="75.500" cy="56" r="2.400" fill="#FFFFFF"></circle></g>
+<path d="M46 67h16c1 5-5 9-8 9s-9-4-8-9z" fill="#B0145A"></path><path d="M54 75v4M54 79c-3 6-11 6-14 1M54 79c3 6 11 6 14 1" fill="none" stroke="#0E1630" stroke-width="3.500" stroke-linecap="round"></path><path d="M49 85c2 6 8 6 10 0z" fill="#FF6F8F"></path></g></svg></span><span style="flex: 1; line-height: 1.3"><span style="display: flex; justify-content: space-between; font-size: 15px; color: #C9D0E0"><span>Takzo</span><span>8:02</span></span><strong style="display: block; font-size: 17px; font-weight: 600">Small fix added by itself</strong><span style="font-size: 15px; color: #C9D0E0">Nothing to do. ছোট আপডেট হয়ে গেছে</span></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { l: false }; }
+  renderVals() { return { laterL: this.state.l ? 'Tonight, OK' : 'Later · পরে', later: () => this.setState({ l: !this.state.l }) }; }
+}
+</script>
+</body>
+</html>

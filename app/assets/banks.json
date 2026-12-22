@@ -1,0 +1,677 @@
+[
+  {
+    "id": "bkash",
+    "name": "bKash",
+    "kind": "wallet",
+    "letters": "bK",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/bkash.png",
+    "smsSenderHints": [
+      "bKash",
+      "16247"
+    ]
+  },
+  {
+    "id": "brac-bank",
+    "name": "BRAC Bank",
+    "kind": "bank",
+    "letters": "BRAC",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/brac-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "prime-bank",
+    "name": "Prime Bank",
+    "kind": "bank",
+    "letters": "Pr",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/prime-bank.png",
+    "smsSenderHints": [
+      "16218"
+    ]
+  },
+  {
+    "id": "nrbc-bank",
+    "name": "NRBC Bank",
+    "kind": "bank",
+    "letters": "NRBC",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/nrbc-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "nagad",
+    "name": "Nagad",
+    "kind": "wallet",
+    "letters": "Ng",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/nagad.png",
+    "smsSenderHints": [
+      "Nagad",
+      "NAGAD",
+      "16167"
+    ]
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "kind": "wallet",
+    "letters": "Ro",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/rocket.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "upay",
+    "name": "Upay",
+    "kind": "wallet",
+    "letters": "Up",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/upay.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "tap",
+    "name": "Tap",
+    "kind": "wallet",
+    "letters": "Ta",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/tap.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "ok-wallet",
+    "name": "OK Wallet",
+    "kind": "wallet",
+    "letters": "OK",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/ok-wallet.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "mcash",
+    "name": "mCash",
+    "kind": "wallet",
+    "letters": "mC",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/mcash.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "cellfin",
+    "name": "CellFin",
+    "kind": "wallet",
+    "letters": "Ce",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/cellfin.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "telecash",
+    "name": "TeleCash",
+    "kind": "wallet",
+    "letters": "Te",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/telecash.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "pathao-pay",
+    "name": "Pathao Pay",
+    "kind": "wallet",
+    "letters": "PP",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/pathao-pay.png",
+    "smsSenderHints": [
+      "PathaoPay"
+    ]
+  },
+  {
+    "id": "ipay",
+    "name": "iPay",
+    "kind": "wallet",
+    "letters": "iP",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/ipay.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "city-bank",
+    "name": "City Bank",
+    "kind": "bank",
+    "letters": "Ci",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/city-bank.png",
+    "smsSenderHints": [
+      "CityBank",
+      "AMEX",
+      "16234"
+    ]
+  },
+  {
+    "id": "dutch-bangla-bank",
+    "name": "Dutch-Bangla Bank",
+    "kind": "bank",
+    "letters": "DB",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/dutch-bangla-bank.png",
+    "smsSenderHints": [
+      "DBBL",
+      "16216"
+    ]
+  },
+  {
+    "id": "eastern-bank",
+    "name": "Eastern Bank",
+    "kind": "bank",
+    "letters": "Ea",
+    "badgeColor": "#0E7490",
+    "logo": "assets/logos/eastern-bank.png",
+    "smsSenderHints": [
+      "EBL",
+      "16230"
+    ]
+  },
+  {
+    "id": "islami-bank",
+    "name": "Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "Is",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "sonali-bank",
+    "name": "Sonali Bank",
+    "kind": "bank",
+    "letters": "So",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/sonali-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "pubali-bank",
+    "name": "Pubali Bank",
+    "kind": "bank",
+    "letters": "Pu",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/pubali-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "mutual-trust-bank",
+    "name": "Mutual Trust Bank",
+    "kind": "bank",
+    "letters": "MT",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/mutual-trust-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "ab-bank",
+    "name": "AB Bank",
+    "kind": "bank",
+    "letters": "AB",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/ab-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "agrani-bank",
+    "name": "Agrani Bank",
+    "kind": "bank",
+    "letters": "Ag",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/agrani-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "al-arafah-islami-bank",
+    "name": "Al-Arafah Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "AAI",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/al-arafah-islami-bank.png",
+    "smsSenderHints": [
+      "AIBL",
+      "16268"
+    ]
+  },
+  {
+    "id": "bangladesh-commerce-bank",
+    "name": "Bangladesh Commerce Bank",
+    "kind": "bank",
+    "letters": "BC",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/bangladesh-commerce-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "bangladesh-development-bank",
+    "name": "Bangladesh Development Bank",
+    "kind": "bank",
+    "letters": "BD",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/bangladesh-development-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "bangladesh-krishi-bank",
+    "name": "Bangladesh Krishi Bank",
+    "kind": "bank",
+    "letters": "BK",
+    "badgeColor": "#0E7490",
+    "logo": "assets/logos/bangladesh-krishi-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "bank-alfalah",
+    "name": "Bank Alfalah",
+    "kind": "bank",
+    "letters": "BF",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/bank-alfalah.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "bank-asia",
+    "name": "Bank Asia",
+    "kind": "bank",
+    "letters": "BA",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/bank-asia.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "basic-bank",
+    "name": "BASIC Bank",
+    "kind": "bank",
+    "letters": "BASIC",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/basic-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "bengal-commercial-bank",
+    "name": "Bengal Commercial Bank",
+    "kind": "bank",
+    "letters": "BC",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/bengal-commercial-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "citibank-n-a",
+    "name": "Citibank N.A.",
+    "kind": "bank",
+    "letters": "CN",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/citibank-n-a.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "citizens-bank",
+    "name": "Citizens Bank",
+    "kind": "bank",
+    "letters": "Cz",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/citizens-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "commercial-bank-of-ceylon",
+    "name": "Commercial Bank of Ceylon",
+    "kind": "bank",
+    "letters": "CC",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/commercial-bank-of-ceylon.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "community-bank",
+    "name": "Community Bank",
+    "kind": "bank",
+    "letters": "Cm",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/community-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "dhaka-bank",
+    "name": "Dhaka Bank",
+    "kind": "bank",
+    "letters": "Dh",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/dhaka-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "exim-bank",
+    "name": "EXIM Bank",
+    "kind": "islamic_bank",
+    "letters": "EXIM",
+    "badgeColor": "#0E7490",
+    "logo": "assets/logos/exim-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "first-security-islami-bank",
+    "name": "First Security Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "FSI",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/first-security-islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "global-islami-bank",
+    "name": "Global Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "GI",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/global-islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "habib-bank",
+    "name": "Habib Bank",
+    "kind": "bank",
+    "letters": "Ha",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/habib-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "hsbc",
+    "name": "HSBC",
+    "kind": "bank",
+    "letters": "HSBC",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/hsbc.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "icb-islamic-bank",
+    "name": "ICB Islamic Bank",
+    "kind": "islamic_bank",
+    "letters": "ICB",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/icb-islamic-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "ific-bank",
+    "name": "IFIC Bank",
+    "kind": "bank",
+    "letters": "IFIC",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/ific-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "jamuna-bank",
+    "name": "Jamuna Bank",
+    "kind": "bank",
+    "letters": "Ja",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/jamuna-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "janata-bank",
+    "name": "Janata Bank",
+    "kind": "bank",
+    "letters": "Ja",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/janata-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "meghna-bank",
+    "name": "Meghna Bank",
+    "kind": "bank",
+    "letters": "Mg",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/meghna-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "mercantile-bank",
+    "name": "Mercantile Bank",
+    "kind": "bank",
+    "letters": "Me",
+    "badgeColor": "#0E7490",
+    "logo": "assets/logos/mercantile-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "midland-bank",
+    "name": "Midland Bank",
+    "kind": "bank",
+    "letters": "Mi",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/midland-bank.png",
+    "smsSenderHints": [
+      "Midland",
+      "MDB"
+    ]
+  },
+  {
+    "id": "modhumoti-bank",
+    "name": "Modhumoti Bank",
+    "kind": "bank",
+    "letters": "Mo",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/modhumoti-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "national-bank",
+    "name": "National Bank",
+    "kind": "bank",
+    "letters": "Na",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/national-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "national-bank-of-pakistan",
+    "name": "National Bank of Pakistan",
+    "kind": "bank",
+    "letters": "NP",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/national-bank-of-pakistan.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "ncc-bank",
+    "name": "NCC Bank",
+    "kind": "bank",
+    "letters": "NCC",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/ncc-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "nrb-bank",
+    "name": "NRB Bank",
+    "kind": "bank",
+    "letters": "NRB",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/nrb-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "one-bank",
+    "name": "One Bank",
+    "kind": "bank",
+    "letters": "On",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/one-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "padma-bank",
+    "name": "Padma Bank",
+    "kind": "bank",
+    "letters": "Pa",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/padma-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "premier-bank",
+    "name": "Premier Bank",
+    "kind": "bank",
+    "letters": "Pe",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/premier-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "probashi-kallyan-bank",
+    "name": "Probashi Kallyan Bank",
+    "kind": "bank",
+    "letters": "PK",
+    "badgeColor": "#0E7490",
+    "logo": null,
+    "smsSenderHints": []
+  },
+  {
+    "id": "rajshahi-krishi-unnayan-bank",
+    "name": "Rajshahi Krishi Unnayan Bank",
+    "kind": "bank",
+    "letters": "RKU",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/rajshahi-krishi-unnayan-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "rupali-bank",
+    "name": "Rupali Bank",
+    "kind": "bank",
+    "letters": "Ru",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/rupali-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "sbac-bank",
+    "name": "SBAC Bank",
+    "kind": "bank",
+    "letters": "SBAC",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/sbac-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "shahjalal-islami-bank",
+    "name": "Shahjalal Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "SI",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/shahjalal-islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "shimanto-bank",
+    "name": "Shimanto Bank",
+    "kind": "bank",
+    "letters": "Sh",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/shimanto-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "social-islami-bank",
+    "name": "Social Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "SI",
+    "badgeColor": "#C42873",
+    "logo": "assets/logos/social-islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "southeast-bank",
+    "name": "Southeast Bank",
+    "kind": "bank",
+    "letters": "So",
+    "badgeColor": "#6B47D1",
+    "logo": "assets/logos/southeast-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "standard-chartered",
+    "name": "Standard Chartered",
+    "kind": "bank",
+    "letters": "SC",
+    "badgeColor": "#C9500F",
+    "logo": "assets/logos/standard-chartered.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "standard-islami-bank",
+    "name": "Standard Islami Bank",
+    "kind": "islamic_bank",
+    "letters": "SI",
+    "badgeColor": "#A61B1B",
+    "logo": "assets/logos/standard-islami-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "state-bank-of-india",
+    "name": "State Bank of India",
+    "kind": "bank",
+    "letters": "SI",
+    "badgeColor": "#0E7490",
+    "logo": "assets/logos/state-bank-of-india.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "trust-bank",
+    "name": "Trust Bank",
+    "kind": "bank",
+    "letters": "Tr",
+    "badgeColor": "#7A5600",
+    "logo": "assets/logos/trust-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "union-bank",
+    "name": "Union Bank",
+    "kind": "islamic_bank",
+    "letters": "Un",
+    "badgeColor": "#2F4B8F",
+    "logo": "assets/logos/union-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "united-commercial-bank",
+    "name": "United Commercial Bank",
+    "kind": "bank",
+    "letters": "UC",
+    "badgeColor": "#4D7C0F",
+    "logo": "assets/logos/united-commercial-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "uttara-bank",
+    "name": "Uttara Bank",
+    "kind": "bank",
+    "letters": "Ut",
+    "badgeColor": "#1B6FBF",
+    "logo": "assets/logos/uttara-bank.png",
+    "smsSenderHints": []
+  },
+  {
+    "id": "woori-bank",
+    "name": "Woori Bank",
+    "kind": "bank",
+    "letters": "Wo",
+    "badgeColor": "#0B7A5E",
+    "logo": "assets/logos/woori-bank.png",
+    "smsSenderHints": []
+  }
+]
