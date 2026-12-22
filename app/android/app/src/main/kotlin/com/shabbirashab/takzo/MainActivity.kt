@@ -3,11 +3,11 @@ package com.shabbirashab.takzo
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
     private lateinit var channel: MethodChannel
     private var pendingPermission: MethodChannel.Result? = null
     private val smsPermissions = arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS)
@@ -15,6 +15,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SmsBridge.CHANNEL)
+        ScreenGuard.attach(this, flutterEngine.dartExecutor.binaryMessenger)
+        FileSaver.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         channel.setMethodCallHandler { call, result ->
             if (SmsBridge.handle(applicationContext, call, result)) return@setMethodCallHandler
             when (call.method) {

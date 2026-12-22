@@ -35,3 +35,12 @@ String dayGroupLabel(DateTime t, {DateTime? now}) {
   if (d == today.subtract(const Duration(days: 1))) return 'Yesterday';
   return DateFormat('EEE, d MMM').format(toDhaka(t));
 }
+
+/// "7:03 PM" today, "Sunday" this week, "18 December" before that.
+String updatedLabel(DateTime t, {DateTime? now}) {
+  final n = now ?? DateTime.now();
+  final days = dayStart(n).difference(dayStart(t)).inDays;
+  if (days <= 0) return timeLabel(t);
+  if (days < 7) return DateFormat('EEEE').format(toDhaka(t));
+  return DateFormat('d MMMM').format(toDhaka(t));
+}

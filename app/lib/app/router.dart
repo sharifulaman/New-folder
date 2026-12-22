@@ -2,18 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/add/add_entry_page.dart';
+import '../features/accounts/accounts_page.dart';
 import '../features/check/check_page.dart';
 import '../features/entries/entries_page.dart';
+import '../features/goals/goal_plan_page.dart';
+import '../features/goals/goals_page.dart';
+import '../features/goals/new_goal_page.dart';
 import '../features/entries/entry_details_page.dart';
+import '../features/pdf/pdf_page.dart';
+import '../features/reports/reports_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/start/allow_sms_page.dart';
+import '../features/vault/add_card_page.dart';
+import '../features/vault/vault_page.dart';
+import '../features/voice/voice_page.dart';
 import '../features/start/choose_accounts_page.dart';
 import '../features/start/loading_page.dart';
 import '../features/start/welcome_page.dart';
 import '../features/today/today_page.dart';
 import '../widgets/widgets.dart';
 import 'app_shell.dart';
-import 'tokens.dart';
 
 /// Every screen and its address, in one place.
 final router = GoRouter(
@@ -34,13 +42,13 @@ final router = GoRouter(
       branches: [
         StatefulShellBranch(routes: [GoRoute(path: '/today', builder: (_, __) => const TodayPage())]),
         StatefulShellBranch(routes: [
-          GoRoute(path: '/reports', builder: (_, __) => const ComingSoon(section: Section.reports, title: 'Reports', phase: 3)),
+          GoRoute(path: '/reports', builder: (_, __) => const ReportsPage()),
         ]),
         StatefulShellBranch(routes: [
-          GoRoute(path: '/accounts', builder: (_, __) => const ComingSoon(section: Section.accounts, title: 'Accounts', phase: 3)),
+          GoRoute(path: '/accounts', builder: (_, __) => const AccountsPage()),
         ]),
         StatefulShellBranch(routes: [
-          GoRoute(path: '/goals', builder: (_, __) => const ComingSoon(section: Section.goals, title: 'Goals', phase: 3)),
+          GoRoute(path: '/goals', builder: (_, __) => const GoalsPage()),
         ]),
       ],
     ),
@@ -48,26 +56,15 @@ final router = GoRouter(
       path: '/add',
       builder: (_, s) => AddEntryPage(editId: int.tryParse(s.uri.queryParameters['edit'] ?? '')),
     ),
+    GoRoute(path: '/voice', builder: (_, __) => const VoicePage()),
+    GoRoute(path: '/goal/new', builder: (_, __) => const NewGoalPage()),
+    GoRoute(path: '/goal/:id', builder: (_, s) => GoalPlanPage(goalId: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/entries', builder: (_, __) => const EntriesPage()),
     GoRoute(path: '/entry/:id', builder: (_, s) => EntryDetailsPage(id: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
     GoRoute(path: '/check', builder: (_, __) => const CheckPage()),
-    GoRoute(path: '/vault', builder: (_, __) => const _LaterPage('Card vault', 4)),
+    GoRoute(path: '/pdf', builder: (_, __) => const PdfPage()),
+    GoRoute(path: '/vault', builder: (_, __) => const VaultPage()),
+    GoRoute(path: '/vault/add', builder: (_, __) => const AddCardPage()),
   ],
 );
-
-class _LaterPage extends StatelessWidget {
-  const _LaterPage(this.title, this.phase);
-  final String title;
-  final int phase;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Column(children: [
-            BackTitleBar(title: title),
-            Expanded(child: EmptyState(title: 'Coming in phase $phase')),
-          ]),
-        ),
-      );
-}

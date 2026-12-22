@@ -47,16 +47,16 @@ class EntryDetailsPage extends ConsumerWidget {
               AppText('Tk ${formatNumber(entry.amount, bangla: bangla)}', size: 46, weight: FontWeight.w700),
               if (entry.fee > 0) AppText.small('plus fee ${formatNumber(entry.fee, bangla: bangla)}'),
               const SizedBox(height: 16),
-              _Line('Type', switch (entry.kind) {
+              LineItem('Type', switch (entry.kind) {
                 EntryKind.expense => 'Spent',
                 EntryKind.income => 'Received',
                 EntryKind.transfer => 'Moved (not spending)',
               }),
-              if (entry.kind != EntryKind.transfer) _Line('Category', bangla ? cat.bn : cat.en),
-              _Line('Time', '${longDayLabel(entry.happenedAt)}, ${timeLabel(entry.happenedAt)}'),
-              _Line(entry.kind == EntryKind.transfer ? 'From' : 'Account', name(entry.accountId)),
-              if (entry.toAccountId != null) _Line('To', name(entry.toAccountId!)),
-              _Line('Added', sourceLabel(entry.source)),
+              if (entry.kind != EntryKind.transfer) LineItem('Category', bangla ? cat.bn : cat.en),
+              LineItem('Time', '${longDayLabel(entry.happenedAt)}, ${timeLabel(entry.happenedAt)}'),
+              LineItem(entry.kind == EntryKind.transfer ? 'From' : 'Account', name(entry.accountId)),
+              if (entry.toAccountId != null) LineItem('To', name(entry.toAccountId!)),
+              LineItem('Added', sourceLabel(entry.source)),
               if (entry.rawText != null) ...[
                 const SizedBox(height: 12),
                 const AppText.section('Original SMS'),
@@ -94,26 +94,6 @@ class EntryDetailsPage extends ConsumerWidget {
           ),
         ]),
       ),
-    );
-  }
-}
-
-class _Line extends StatelessWidget {
-  const _Line(this.label, this.value);
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.line))),
-      child: Row(children: [
-        AppText.small(label),
-        const SizedBox(width: 16),
-        Expanded(child: AppText(value, size: TextSizes.body, weight: FontWeight.w600, align: TextAlign.end, maxLines: 3)),
-      ]),
     );
   }
 }

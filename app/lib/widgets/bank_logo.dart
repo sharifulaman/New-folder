@@ -6,9 +6,12 @@ import 'app_text.dart';
 
 /// Bank or wallet logo on a white tile. No logo? Coloured letters. Null bank means Cash.
 class BankLogo extends StatelessWidget {
-  const BankLogo(this.bank, {super.key, this.size = 48});
+  const BankLogo(this.bank, {super.key, this.size = 48, this.wide = false});
   final Bank? bank;
   final double size;
+
+  /// Wider tile for lists where the logo is shown big (Accounts).
+  final bool wide;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class BankLogo extends StatelessWidget {
       inner = _letters(b);
     }
     return Container(
-      width: size,
+      width: wide ? size * 1.4 : size,
       height: size,
       decoration: BoxDecoration(
         color: Colors.white,

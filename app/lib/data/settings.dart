@@ -20,6 +20,9 @@ class AppSettings {
   /// How much less per day the user chose to spend for a goal (paisa). 0 = no change.
   int goalLess(int goalId) => _p.getInt('goalLess_$goalId') ?? 0;
 
+  /// The one-time "Bangla voice may need internet" note.
+  bool get voiceNoticeSeen => _p.getBool('voiceNoticeSeen') ?? false;
+
   bool get bangla => language == 'bn';
 
   Future<void> setDailyLimit(int v) => _p.setInt('dailyLimit', v);
@@ -30,5 +33,6 @@ class AppSettings {
   Future<void> setGoalLess(int goalId, int v) => _p.setInt('goalLess_$goalId', v);
   Future<void> setSmsOn(bool v) => _p.setBool('smsOn', v);
   Future<void> setLastSmsReadAt(int v) => _p.setInt('lastSmsReadAt', v);
+  Future<void> setVoiceNoticeSeen(bool v) => _p.setBool('voiceNoticeSeen', v);
   Future<void> setUserName(String v) => _p.setString('userName', v);
 }

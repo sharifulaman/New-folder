@@ -1,6 +1,7 @@
 
 import 'package:drift/drift.dart';
 
+import '../sms/sms_gate.dart';
 import 'banks.dart';
 import 'database.dart';
 
@@ -39,4 +40,16 @@ class AccountRepository {
         kind: Value(kind),
         creditLimit: Value(kind == AccountKind.credit ? creditLimit : null),
       ));
+
+  /// The account for a bank name heard or typed ("Cash", "bKash", "BRAC Bank").
+  /// Uses the one you already have; adds it when it is new.
+  Future<Account> forBankName(String name, List<Bank> banks) async {
+    if (name == 'Cash') return (await cash())!;
+    final bank = matchBank(name, banks);
+    if (bank == null) return (await cash())!;
+    final have = (await getActive()).where((a) => a.bankId == bank.id);
+    if (have.isNotEmpty) return have.first;
+    await addBanks([bank]);
+    return (await getActive()).firstWhere((a) => a.bankId == bank.id);
+  }
 }

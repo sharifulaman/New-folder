@@ -12,10 +12,13 @@ lib/
 ├── data/              tables.dart, database.dart, *_repository.dart, providers.dart (Riverpod), settings.dart
 ├── widgets/           EVERY shared widget lives here. Import: widgets/widgets.dart
 └── features/          one folder per area. Pages only put widgets together.
-    ├── start/ today/ add/ entries/ check/ settings/
+    ├── start/ today/ add/ entries/ check/ reports/ accounts/ goals/ settings/ voice/ vault/ pdf/
 ├── sms/               sms_parser.dart (port of sms_parser.js), sms_gate.dart (bank or not),
 │                      sms_processor.dart (SMS -> entry), sms_sync.dart, sms_platform.dart, sms_worker.dart
-android/.../kotlin/    SmsReceiver (drops OTP + non-bank), SmsQueue, SmsWorker (background), SmsBridge, MainActivity
+├── voice/             number_words.dart (আশি -> 80), voice_parser.dart (split + parse), speech_input.dart
+├── vault/             vault_lock.dart (30 s + background), platform_guards.dart (fingerprint, FLAG_SECURE, clipboard), card_secrets.dart
+├── pdf/               pdf_export.dart (pages -> images -> PDF, share, save)
+android/.../kotlin/    SmsReceiver (drops OTP + non-bank), SmsQueue, SmsWorker (background), SmsBridge, MainActivity, ScreenGuard (FLAG_SECURE, safe clipboard), FileSaver (PDF to Downloads)
 ```
 
 ## How an SMS gets in

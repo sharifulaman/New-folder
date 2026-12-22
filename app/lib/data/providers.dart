@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/dates.dart';
 import '../core/money_rules.dart';
 import 'account_repository.dart';
+import '../vault/card_secrets.dart';
 import 'banks.dart';
+import 'card_repository.dart';
 import 'database.dart';
 import 'entry_repository.dart';
 import 'goal_repository.dart';
@@ -64,8 +66,10 @@ final clockProvider = StreamProvider<DateTime>((ref) async* {
   yield* Stream.periodic(const Duration(minutes: 1), (_) => DateTime.now());
 });
 
-final todayStartProvider = Provider<DateTime>((ref) =>
-    dayStart(ref.watch(clockProvider).value ?? DateTime.now()));
+/// The current time. Tests override this to pin a date.
+final nowProvider = Provider<DateTime>((ref) => ref.watch(clockProvider).value ?? DateTime.now());
+
+final todayStartProvider = Provider<DateTime>((ref) => dayStart(ref.watch(nowProvider)));
 
 final todayEntriesProvider = StreamProvider<List<Entry>>((ref) {
   final start = ref.watch(todayStartProvider);
@@ -136,6 +140,9 @@ final goalsProvider = StreamProvider<List<Goal>>((ref) => ref.watch(goalReposito
 
 /// "December so far", from all entries. Updates by itself when an entry is saved.
 final monthSummaryProvider = Provider<MonthSummary>((ref) {
-  ref.watch(todayStartProvider); // new day, new numbers
-  return monthSummary(ref.watch(allEntriesProvider).value ?? const [], DateTime.now());
+  return monthSummary(ref.watch(allEntriesProvider).value ?? const [], ref.watch(nowProvider));
 });
+
+final cardRepositoryProvider =
+    Provider((ref) => CardRepository(ref.watch(databaseProvider), ref.watch(cardSecretsProvider)));
+final cardsProvider = StreamProvider<List<Card>>((ref) => ref.watch(cardRepositoryProvider).watchAll());

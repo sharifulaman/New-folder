@@ -131,7 +131,17 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
-          BackTitleBar(title: widget.editId != null ? 'Edit entry' : 'Add by hand'),
+          BackTitleBar(
+            title: widget.editId != null ? 'Edit entry' : 'Add by hand',
+            trailing: widget.editId != null
+                ? null
+                : RoundIconButton(
+                    icon: Icons.mic,
+                    label: 'Add by voice',
+                    background: context.colors.control,
+                    color: context.colors.text,
+                    onPressed: () => context.pushReplacement('/voice')),
+          ),
           Expanded(
             child: SingleChildScrollView(
               child: Column(children: [
