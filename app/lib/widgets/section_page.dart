@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app/theme.dart';
 import '../app/tokens.dart';
@@ -36,43 +37,80 @@ class SectionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final top = c.sectionTop(section);
-    return ColoredBox(
-      color: top,
-      child: Column(children: [
-        SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(kPagePadding, 16, kPagePadding, 16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                if (leading != null) ...[leading!, const SizedBox(width: 12)],
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    AppText.title(title, color: Colors.white),
-                    if (subtitle != null)
-                      AppText(subtitle!, size: TextSizes.small, color: section.paleText),
-                  ]),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+      child: ColoredBox(
+        color: top,
+        child: Column(
+          children: [
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  kPagePadding,
+                  16,
+                  kPagePadding,
+                  16,
                 ),
-                for (final a in actions) ...[const SizedBox(width: 8), a],
-              ]),
-              if (hero != null) ...[const SizedBox(height: 12), hero!],
-            ]),
-          ),
-        ),
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: c.sheet,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(kRadiusSheetTop)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (leading != null) ...[
+                          leading!,
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText.title(title, color: Colors.white),
+                              if (subtitle != null)
+                                AppText(
+                                  subtitle!,
+                                  size: TextSizes.small,
+                                  color: section.paleText,
+                                ),
+                            ],
+                          ),
+                        ),
+                        for (final a in actions) ...[
+                          const SizedBox(width: 8),
+                          a,
+                        ],
+                      ],
+                    ),
+                    if (hero != null) ...[const SizedBox(height: 12), hero!],
+                  ],
+                ),
+              ),
             ),
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(kRadiusSheetTop)),
-              child: child,
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: c.sheet,
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(kRadiusSheetTop),
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(kRadiusSheetTop),
+                  ),
+                  child: child,
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-      ]),
+      ),
     );
   }
 }

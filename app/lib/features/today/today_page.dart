@@ -30,7 +30,7 @@ class TodayPage extends ConsumerWidget {
       ],
       hero: Column(children: [
         Row(children: [
-          WalletPicture(leftPaisa: s.left, width: 170),
+          WalletPicture(leftPaisa: s.left, width: 176),
           const SizedBox(width: 12),
           Expanded(child: _BigNumber(left: s.left, bangla: bangla)),
         ]),
@@ -48,7 +48,7 @@ class TodayPage extends ConsumerWidget {
             text: 'I was not sure what these were for',
             onTap: () => context.push('/check'),
           ),
-        SectionTitle('Spent today', right: 'See all', onRight: () => context.push('/entries')),
+        const SectionTitle('Spent today'),
         if (entries.isEmpty)
           const Padding(
             padding: EdgeInsets.only(top: 24),
@@ -82,7 +82,7 @@ class _BigNumber extends StatelessWidget {
           AppText(bangla ? '৳' : 'Tk', size: TextSizes.sectionTitle + 4, weight: FontWeight.w700, color: Colors.white),
           const SizedBox(width: 4),
           AppText(formatNumber(left < 0 ? -left : left, bangla: bangla),
-              size: 56, weight: FontWeight.w700, color: Colors.white),
+              size: 44, weight: FontWeight.w700, color: Colors.white),
         ]),
       ),
       AppText(
