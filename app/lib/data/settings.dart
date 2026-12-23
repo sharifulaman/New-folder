@@ -7,7 +7,7 @@ class AppSettings {
   AppSettings(this._p);
   final SharedPreferences _p;
 
-  int get dailyLimit => _p.getInt('dailyLimit') ?? 150000; // Tk 1,500
+  int get dailyLimit => _p.getInt('dailyLimit') ?? 0;
   String get language => _p.getString('language') ?? 'en';
   Look get look => Look.values.byName(_p.getString('look') ?? 'auto');
   bool get onboarded => _p.getBool('onboarded') ?? false;
@@ -55,6 +55,10 @@ class AppSettings {
     await _p.setString('themeColours', colours);
     await _p.setInt('themePreset', preset);
   }
+
+  /// Custom category colours, "AARRGGBB,AARRGGBB,..." for the 8 categories. Empty = design colours.
+  String get categoryColours => _p.getString('categoryColours') ?? '';
+  Future<void> setCategoryColours(String v) => _p.setString('categoryColours', v);
 
   Future<void> setAppIcon(String v) => _p.setString('appIcon', v);
   Future<void> setNightlySummary(bool v) => _p.setBool('nightlySummary', v);

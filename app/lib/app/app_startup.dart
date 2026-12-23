@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/categories.dart';
 import '../data/providers.dart';
 import '../email/gmail_reader.dart';
 import '../platform/phone_schedule.dart';
@@ -42,6 +43,7 @@ class _AppStartupState extends ConsumerState<AppStartup> {
   Future<void> _run() async {
     try {
       final s = ref.read(settingsProvider);
+      CategoryColours.applyCustom(s.categoryColours);
       final schedule = ref.read(phoneScheduleProvider);
       await schedule.setUpdateCheck(on: true, wifiDownload: s.autoUpdate);
       if (s.nightlySummary) await schedule.setNightlySummary(true);

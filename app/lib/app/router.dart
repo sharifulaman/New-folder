@@ -11,6 +11,7 @@ import '../features/entries/entry_details_page.dart';
 import '../features/pdf/pdf_page.dart';
 import '../features/reports/reports_page.dart';
 import '../features/settings/app_colours_page.dart';
+import '../features/settings/category_colours_page.dart';
 import '../features/settings/app_icon_page.dart';
 import '../features/settings/app_update_page.dart';
 import '../features/settings/backup_page.dart';
@@ -66,6 +67,7 @@ final router = GoRouter(
     GoRoute(path: '/entry/:id', builder: (_, s) => EntryDetailsPage(id: int.parse(s.pathParameters['id']!))),
     GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
     GoRoute(path: '/settings/colours', builder: (_, __) => const AppColoursPage()),
+    GoRoute(path: '/settings/chart-colours', builder: (_, __) => const CategoryColoursPage()),
     GoRoute(path: '/settings/icon', builder: (_, __) => const AppIconPage()),
     GoRoute(path: '/settings/backup', builder: (_, __) => const BackupPage()),
     GoRoute(path: '/settings/passcode', builder: (_, __) => const PasscodePage()),

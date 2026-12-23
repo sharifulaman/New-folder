@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../core/categories.dart';
 import '../../core/words.dart';
 import '../../app/tokens.dart';
 import '../../core/money.dart';
@@ -87,6 +88,13 @@ class SettingsPage extends ConsumerWidget {
                   ),
                 ),
               ]),
+              const SizedBox(height: 12),
+              _PictureTile(
+                en: 'Chart colours',
+                bn: 'চার্টের রঙ',
+                picture: _FourDots([for (final c in Category.values.take(4)) c.solid]),
+                onTap: () => context.push('/settings/chart-colours'),
+              ),
               const SizedBox(height: 24),
               const TitleWithBangla('Reading and reminders', 'পড়া ও মনে করানো'),
               const SizedBox(height: 8),
