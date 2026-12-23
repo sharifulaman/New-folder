@@ -78,13 +78,16 @@ void main() {
     router.push('/settings');
     await settle(tester);
 
-    expect(find.text('Tk 1,500'), findsOneWidget);
+    expect(find.text('Tk 0'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Higher'));
     await settle(tester);
-    expect(find.text('Tk 1,600'), findsOneWidget);
+    expect(find.text('Tk 100'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Higher'));
+    await settle(tester);
+    expect(find.text('Tk 200'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Lower'));
     await settle(tester);
-    expect(find.text('Tk 1,500'), findsOneWidget);
+    expect(find.text('Tk 100'), findsOneWidget);
 
     await tester.tap(find.text('বাংলা'));
     await settle(tester);

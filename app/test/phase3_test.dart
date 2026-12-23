@@ -114,8 +114,10 @@ void main() {
     expect(find.text('Tk 15,000'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is PhoneFillPicture && w.percent == 25), findsOneWidget);
     expect(find.text('Next, 6 days after the new phone'), findsOneWidget);
-    // Add Tk 1,000 moves the money to the goal at once.
-    await tester.tap(find.text('+ Add Tk 1,000'));
+    // Add savings opens a dialog; accept the default Tk 1,000.
+    await tester.tap(find.text('+ Add savings'));
+    await settle(tester);
+    await tester.tap(find.text('Save'));
     await settle(tester);
     expect(find.text('Tk 16,000'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is PhoneFillPicture && w.percent == 26), findsOneWidget);
