@@ -101,7 +101,8 @@ jobs:
       - name: Build universal APK (all architectures)
         run: |
           flutter build apk --release \
-            --obfuscate --split-debug-info=build/symbols
+            --obfuscate --split-debug-info=build/symbols \
+            --verbose
 
       - name: Name the APK and write version.json
         id: out
