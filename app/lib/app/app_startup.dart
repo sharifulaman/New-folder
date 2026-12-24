@@ -8,6 +8,7 @@ import '../data/providers.dart';
 import '../email/gmail_reader.dart';
 import '../platform/phone_schedule.dart';
 import '../update/patch_service.dart';
+import '../update/update_service.dart';
 import 'router.dart';
 
 /// Things done once when the app opens, behind the screens:
@@ -67,6 +68,22 @@ class _AppStartupState extends ConsumerState<AppStartup> {
         });
       }
       if (patch != null) await prefs.setInt('lastPatch', patch);
+
+      if (s.tellUpdate) {
+        try {
+          final info = await ref.read(updateServiceProvider).check().timeout(const Duration(seconds: 20));
+          if (info != null && prefs.getInt('notifiedBuild') != info.build) {
+            await prefs.setInt('notifiedBuild', info.build);
+            final bn = s.bangla;
+            await _channel.invokeMethod('notify', {
+              'title': bn ? 'নতুন ভার্সন এসেছে' : 'New Takzo version',
+              'body': bn ? 'সেটিংস > অ্যাপ আপডেটে গিয়ে ইনস্টল করুন।' : 'Settings > App update to install.',
+            });
+          }
+        } catch (_) {
+          // Offline or no release yet.
+        }
+      }
 
       if (s.emailOn) {
         try {

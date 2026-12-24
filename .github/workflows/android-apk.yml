@@ -40,22 +40,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Auto-tag from pubspec version
+      # The tag is made by the release step, only after the build works. A failed build never blocks a release.
+      - name: Decide the tag from pubspec version
         id: tag
         working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(grep -E '^version:' app/pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
           tag="v$version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if git rev-parse "$tag" >/dev/null 2>&1; then
-            echo "Tag $tag already exists."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
             echo "new=false" >> "$GITHUB_OUTPUT"
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git tag "$tag"
-            git push origin "$tag"
-            echo "Created tag $tag"
+            echo "Release $tag will be made after the build."
             echo "new=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -159,6 +158,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: |
             app/dist/${{ steps.out.outputs.apk }}
             app/dist/version.json
