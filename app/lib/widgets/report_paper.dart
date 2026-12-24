@@ -99,9 +99,15 @@ class ReportPaper extends StatelessWidget {
                   Text(doc.bangla ? '${toBanglaDigits('${c.percent}')}%' : '${c.percent}%', style: _t(13, color: _grey)),
                   const SizedBox(width: 16),
                   SizedBox(
-                    width: 110,
-                    child: Text('${doc.bangla ? '৳' : 'Tk'} ${formatWhole(c.paisa, bangla: doc.bangla)}',
-                        textAlign: TextAlign.end, style: _t(14, w: FontWeight.w700)),
+                    width: c.budget > 0 ? 160 : 110,
+                    child: c.budget > 0
+                        ? Text(
+                            '${doc.bangla ? '৳' : 'Tk'} ${formatWhole(c.paisa, bangla: doc.bangla)} / ${formatWhole(c.budget, bangla: doc.bangla)}',
+                            textAlign: TextAlign.end,
+                            style: _t(14, w: FontWeight.w700, color: c.paisa >= c.budget ? const Color(0xFFC62828) : kInk),
+                          )
+                        : Text('${doc.bangla ? '৳' : 'Tk'} ${formatWhole(c.paisa, bangla: doc.bangla)}',
+                            textAlign: TextAlign.end, style: _t(14, w: FontWeight.w700)),
                   ),
                 ]),
               ),

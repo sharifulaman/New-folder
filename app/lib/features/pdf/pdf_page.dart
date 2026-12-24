@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
 import '../../app/tokens.dart';
+import '../../core/csv_export.dart';
 import '../../core/report_doc.dart';
 import '../../core/report_math.dart';
 import '../../data/providers.dart';
@@ -35,13 +36,15 @@ class _PdfPageState extends ConsumerState<PdfPage> {
       _tab == 0 ? ReportPeriod.week : ReportPeriod.month,
       ref.watch(nowProvider),
     );
+    final settings = ref.watch(settingsProvider);
     return buildReportDoc(
       report: report,
       all: all,
-      userName: ref.watch(settingsProvider).userName,
+      userName: settings.userName,
       bangla: bangla,
       includeAll: _everyExpense,
       accountName: ref.watch(accountNameProvider),
+      categoryBudget: settings.categoryBudget,
     );
   }
 
@@ -50,6 +53,28 @@ class _PdfPageState extends ConsumerState<PdfPage> {
     final stamp =
         '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
     return 'Takzo-${_tab == 0 ? 'weekly' : 'monthly'}-$stamp.pdf';
+  }
+
+  Future<void> _exportCsv() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final entries = ref.read(allEntriesProvider).value ?? const [];
+      final accountName = ref.read(accountNameProvider);
+      final bytes = exportCsv(entries, accountName);
+      final d = ref.read(nowProvider);
+      final name = 'Takzo-${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}.csv';
+      final out = ref.read(fileOutputProvider);
+      await out.share(name, bytes, mime: 'text/csv');
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(behavior: SnackBarBehavior.floating, content: Text('Could not export CSV.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   /// Draws every page and makes the PDF. Pages are drawn at once, off screen.
@@ -198,6 +223,12 @@ class _PdfPageState extends ConsumerState<PdfPage> {
                         ),
                         value: false,
                         onChanged: null,
+                      ),
+                      const SizedBox(height: 8),
+                      PrimaryButton(
+                        label: 'Export CSV',
+                        secondary: true,
+                        onPressed: _busy ? null : _exportCsv,
                       ),
                     ],
                   ),

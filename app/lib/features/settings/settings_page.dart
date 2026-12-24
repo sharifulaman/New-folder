@@ -112,30 +112,7 @@ class SettingsPage extends ConsumerWidget {
                   }
                 },
               ),
-              _SwitchRow(
-                icon: Icons.mail_outline,
-                title: 'Read bank email',
-                text: 'Card statements and receipts',
-                value: s.emailOn,
-                onChanged: (on) async {
-                  final gmail = ref.read(gmailReaderProvider);
-                  if (!on) {
-                    await ctl.setEmailOn(false);
-                    await gmail.disconnect();
-                    return;
-                  }
-                  if (!gmail.configured) {
-                    return _say(context, 'Email reading needs a one-time setup first. See the README, part "Gmail".');
-                  }
-                  if (!await gmail.connect()) {
-                    if (context.mounted) _say(context, 'Google did not give permission. Nothing was read.');
-                    return;
-                  }
-                  await ctl.setEmailOn(true);
-                  final r = await gmail.sync(days: 30);
-                  if (context.mounted) _say(context, 'Read your bank emails. ${r.added} new entries.');
-                },
-              ),
+              _EmailRow(onMessage: (m) => _say(context, m)),
               _SwitchRow(
                 icon: Icons.notifications_none,
                 title: 'Nightly summary',
@@ -179,6 +156,9 @@ class SettingsPage extends ConsumerWidget {
               const SizedBox(height: 16),
               const TitleWithBangla('Your data', 'আপনার তথ্য'),
               const SizedBox(height: 8),
+              _LinkRow(icon: Icons.category_outlined, title: 'Categories', onTap: () => context.push('/settings/categories')),
+              _LinkRow(icon: Icons.account_balance_wallet_outlined, title: 'Category budgets', onTap: () => context.push('/settings/budgets')),
+              _LinkRow(icon: Icons.smart_toy_outlined, title: 'Ask Takzo (AI)', onTap: () => context.push('/assistant')),
               _LinkRow(icon: Icons.account_balance_outlined, title: 'Banks and wallets', onTap: () => context.push('/choose-accounts')),
               _LinkRow(icon: Icons.download_outlined, title: 'Save a locked backup', onTap: () => context.push('/settings/backup')),
               _LinkRow(
@@ -358,5 +338,98 @@ class _LinkRow extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+class _EmailRow extends ConsumerStatefulWidget {
+  const _EmailRow({required this.onMessage});
+  final void Function(String) onMessage;
+
+  @override
+  ConsumerState<_EmailRow> createState() => _EmailRowState();
+}
+
+class _EmailRowState extends ConsumerState<_EmailRow> {
+  bool _syncing = false;
+
+  String _statusText(bool emailOn, String? email) {
+    if (!emailOn) return 'Card statements and receipts';
+    if (email != null) return email;
+    return 'Connected';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ref.watch(settingsStateProvider);
+    final ctl = ref.read(settingsStateProvider.notifier);
+    final email = ref.watch(gmailEmailProvider).value;
+
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(children: [
+          const _IconBox(Icons.mail_outline),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const AppText.name('Read bank email'),
+              AppText.small(_syncing ? 'Reading emails…' : _statusText(s.emailOn, email)),
+            ]),
+          ),
+          if (s.emailOn && !_syncing)
+            IconButton(
+              icon: const Icon(Icons.refresh, size: 20),
+              tooltip: 'Sync now',
+              onPressed: () => _sync(ref),
+            ),
+          Switch(
+            value: s.emailOn,
+            onChanged: (on) => _toggle(on, ref, ctl),
+            activeTrackColor: Section.settings.main,
+          ),
+        ]),
+      ),
+    ]);
+  }
+
+  Future<void> _toggle(bool on, WidgetRef ref, dynamic ctl) async {
+    final gmail = ref.read(gmailReaderProvider);
+    if (!on) {
+      await ctl.setEmailOn(false);
+      await gmail.disconnect();
+      ref.invalidate(gmailEmailProvider);
+      return;
+    }
+    if (!gmail.configured) {
+      widget.onMessage('Email reading needs a one-time setup first. See the README, part "Gmail".');
+      return;
+    }
+    try {
+      final email = await gmail.connect();
+      if (email == null) {
+        if (mounted) widget.onMessage('Google did not give permission. Nothing was read.');
+        return;
+      }
+      await ctl.setEmailOn(true);
+      ref.invalidate(gmailEmailProvider);
+      await _sync(ref);
+    } catch (e) {
+      if (mounted) widget.onMessage('Could not connect to Google: $e');
+    }
+  }
+
+  Future<void> _sync(WidgetRef ref) async {
+    if (_syncing) return;
+    setState(() => _syncing = true);
+    try {
+      final r = await ref.read(gmailReaderProvider).sync(days: 30, interactive: true);
+      if (mounted) widget.onMessage('Read your bank emails. ${r.added} new, ${r.duplicates} already seen.');
+    } on GmailAuthException catch (e) {
+      if (mounted) widget.onMessage('$e Sign in again by turning email off and on.');
+    } catch (e) {
+      if (mounted) widget.onMessage('Could not read emails: $e');
+    } finally {
+      if (mounted) setState(() => _syncing = false);
+    }
   }
 }

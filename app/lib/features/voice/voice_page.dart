@@ -67,9 +67,12 @@ class _VoicePageState extends ConsumerState<VoicePage> {
         if (!mounted) return;
         setState(() {
           _listening = false;
-          _message = m == 'no_bangla'
-              ? 'This phone has no Bangla speech. Switch the app to English, or type instead.'
-              : 'I could not hear you. Tap the mic and try again.';
+          if (m == 'no_bangla') {
+            _message = null;
+            _showBanglaHelp();
+          } else {
+            _message = 'I could not hear you. Tap the mic and try again.';
+          }
         });
       },
     );
@@ -87,6 +90,35 @@ class _VoicePageState extends ConsumerState<VoicePage> {
             content: Text('Some phones need internet to understand Bangla speech. Your voice is not saved by Takzo.')));
       }
     }
+  }
+
+  void _showBanglaHelp() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const AppText.section('বাংলা ভয়েস সেট আপ করুন'),
+        content: const Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          AppText.body('This phone cannot understand Bangla speech yet. To fix it:', maxLines: 3),
+          SizedBox(height: 12),
+          AppText.body('1. Open phone Settings', maxLines: 2),
+          AppText.body('2. Go to System → Languages & input → Speech', maxLines: 2),
+          AppText.body('3. Download "বাংলা (বাংলাদেশ)" language pack', maxLines: 2),
+          SizedBox(height: 12),
+          AppText.small('After downloading, Bangla voice will work offline too.', maxLines: 3),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Type instead')),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              ref.read(settingsStateProvider.notifier).setLanguage('en');
+              _listen();
+            },
+            child: const Text('Use English'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _stop() async {

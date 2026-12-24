@@ -9,6 +9,9 @@ abstract class PhoneSchedule {
 
   /// Once-a-day check for a big update. [wifiDownload]: download by itself on Wi-Fi.
   Future<void> setUpdateCheck({required bool on, required bool wifiDownload});
+
+  /// Once-a-day Drive backup on Wi-Fi.
+  Future<void> setDriveBackup(bool on);
 }
 
 class AndroidPhoneSchedule implements PhoneSchedule {
@@ -31,6 +34,9 @@ class AndroidPhoneSchedule implements PhoneSchedule {
   @override
   Future<void> setUpdateCheck({required bool on, required bool wifiDownload}) =>
       _call('setUpdateCheck', {'on': on, 'wifi': wifiDownload});
+
+  @override
+  Future<void> setDriveBackup(bool on) => _call('setDriveBackup', on);
 }
 
 final phoneScheduleProvider = Provider<PhoneSchedule>((ref) => AndroidPhoneSchedule());

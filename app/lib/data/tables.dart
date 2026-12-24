@@ -81,6 +81,25 @@ class Cards extends Table {
   TextColumn get secretRef => text()();
 }
 
+/// User-created categories beyond the 8 built-in ones.
+class CustomCategories extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get nameBn => text().withDefault(const Constant(''))();
+  TextColumn get icon => text().withDefault(const Constant('label_outlined'))();
+  IntColumn get color => integer()();
+  IntColumn get position => integer().withDefault(const Constant(0))();
+}
+
+/// Item names under a category (built-in or custom) for autocomplete.
+class Subcategories extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  /// For built-in: the Category enum name. For custom: "custom_<id>".
+  TextColumn get categoryKey => text()();
+  TextColumn get name => text()();
+  IntColumn get timesUsed => integer().withDefault(const Constant(1))();
+}
+
 /// Hash of sender + time + text, so the same SMS is never handled twice.
 class SmsSeen extends Table {
   TextColumn get hash => text()();

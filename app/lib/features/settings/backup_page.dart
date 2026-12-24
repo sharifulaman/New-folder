@@ -5,10 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../app/app.dart';
 import '../../app/tokens.dart';
 import '../../backup/backup.dart';
+import '../../backup/drive_backup.dart';
 import '../../core/money.dart';
 import '../../core/report_math.dart';
 import '../../data/providers.dart';
 import '../../platform/file_output.dart';
+import '../../platform/phone_schedule.dart';
 import '../../widgets/widgets.dart';
 
 /// Save a locked backup, or open one on a new phone.
@@ -64,6 +66,10 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     if (bytes == null || !mounted) return;
     final password = await _askPassword();
     if (password == null || !mounted) return;
+    await _doRestore(bytes, password);
+  }
+
+  Future<void> _doRestore(List<int> bytes, String password) async {
     setState(() => _busy = true);
     try {
       final data = await unlockBackup(bytes, password);
@@ -98,6 +104,126 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     }
   }
 
+  // --- Google Drive ---
+
+  Future<void> _uploadToDrive() async {
+    final password = await _askNewPassword(title: 'Password for Drive backup');
+    if (password == null || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final drive = ref.read(driveBackupProvider);
+      await drive.upload(password);
+      _say('Backup saved to Google Drive.');
+    } on DriveBackupException catch (e) {
+      _say(e.message);
+    } catch (_) {
+      _say('Could not save to Google Drive.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restoreFromDrive() async {
+    setState(() => _busy = true);
+    List<DriveBackupFile> files;
+    try {
+      files = await ref.read(driveBackupProvider).list();
+    } on DriveBackupException catch (e) {
+      _say(e.message);
+      if (mounted) setState(() => _busy = false);
+      return;
+    } catch (_) {
+      _say('Could not list Drive backups.');
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
+    if (mounted) setState(() => _busy = false);
+
+    if (files.isEmpty) return _say('No backups on Google Drive.');
+    if (!mounted) return;
+
+    final chosen = await showDialog<DriveBackupFile>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const AppText.section('Choose a backup'),
+        children: [
+          for (final f in files)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, f),
+              child: Text('${f.name}  —  ${f.date.toLocal().toString().substring(0, 16)}'),
+            ),
+        ],
+      ),
+    );
+    if (chosen == null || !mounted) return;
+
+    final password = await _askPassword();
+    if (password == null || !mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      final bytes = await ref.read(driveBackupProvider).download(chosen.id);
+      await _doRestore(bytes, password);
+    } on DriveBackupException catch (e) {
+      _say(e.message);
+    } catch (_) {
+      _say('Could not download from Drive.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _setupAutoBackup() async {
+    final password = await _askNewPassword(title: 'Password for daily auto-backup');
+    if (password == null || !mounted) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('driveBackupPassword', password);
+    await ref.read(settingsProvider).setDriveBackupOn(true);
+    await ref.read(phoneScheduleProvider).setDriveBackup(true);
+    _say('Daily auto-backup to Google Drive is on.');
+    setState(() {});
+  }
+
+  Future<void> _disableAutoBackup() async {
+    await ref.read(settingsProvider).setDriveBackupOn(false);
+    await ref.read(phoneScheduleProvider).setDriveBackup(false);
+    _say('Daily auto-backup turned off.');
+    setState(() {});
+  }
+
+  Future<String?> _askNewPassword({required String title}) {
+    final c = TextEditingController();
+    final c2 = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: AppText.section(title),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(controller: c, obscureText: true, autofocus: true, decoration: const InputDecoration(hintText: 'Password (8+ characters)')),
+          const SizedBox(height: 8),
+          TextField(controller: c2, obscureText: true, decoration: const InputDecoration(hintText: 'Password again')),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () {
+              if (c.text.length < 8) {
+                ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('At least 8 characters')));
+                return;
+              }
+              if (c.text != c2.text) {
+                ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
+                return;
+              }
+              Navigator.pop(ctx, c.text);
+            },
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<String?> _askPassword() {
     final c = TextEditingController();
     return showDialog<String>(
@@ -115,12 +241,37 @@ class _BackupPageState extends ConsumerState<BackupPage> {
 
   @override
   Widget build(BuildContext context) {
+    final driveOn = ref.read(settingsProvider).driveBackupOn;
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
           const BackTitleBar(title: 'Locked backup', bangla: 'লক করা ব্যাকআপ'),
           Expanded(
             child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+              // --- Google Drive ---
+              const SectionTitle('Google Drive', bangla: 'গুগল ড্রাইভ'),
+              const HintLine('Save an encrypted backup to your Google Drive, or restore one.'),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kPagePadding, 8, kPagePadding, 0),
+                child: Row(children: [
+                  Expanded(child: PrimaryButton(label: 'Save to Drive', section: Section.settings, onPressed: _busy ? null : _uploadToDrive)),
+                  const SizedBox(width: 12),
+                  Expanded(child: PrimaryButton(label: 'Restore', secondary: true, onPressed: _busy ? null : _restoreFromDrive)),
+                ]),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kPagePadding, 12, kPagePadding, 0),
+                child: Row(children: [
+                  Expanded(
+                    child: driveOn
+                        ? PrimaryButton(label: 'Auto-backup: ON', secondary: true, onPressed: _busy ? null : _disableAutoBackup)
+                        : PrimaryButton(label: 'Turn on daily auto-backup', secondary: true, onPressed: _busy ? null : _setupAutoBackup),
+                  ),
+                ]),
+              ),
+
+              // --- Local backup ---
+              const SectionTitle('Local backup', bangla: 'ফোনে ব্যাকআপ'),
               const HintLine('A copy of all your entries, accounts and goals, locked with a password. Use it to move to a new phone.'),
               LabeledField(label: 'Password', controller: _pass, obscure: true),
               LabeledField(label: 'Password again', controller: _again, obscure: true),

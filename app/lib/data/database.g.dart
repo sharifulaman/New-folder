@@ -3343,6 +3343,694 @@ class SmsSeenCompanion extends UpdateCompanion<SmsSeenData> {
   }
 }
 
+class $CustomCategoriesTable extends CustomCategories
+    with TableInfo<$CustomCategoriesTable, CustomCategory> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameBnMeta = const VerificationMeta('nameBn');
+  @override
+  late final GeneratedColumn<String> nameBn = GeneratedColumn<String>(
+    'name_bn',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('label_outlined'),
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<int> color = GeneratedColumn<int>(
+    'color',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    nameBn,
+    icon,
+    color,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_categories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomCategory> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('name_bn')) {
+      context.handle(
+        _nameBnMeta,
+        nameBn.isAcceptableOrUnknown(data['name_bn']!, _nameBnMeta),
+      );
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_colorMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CustomCategory map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomCategory(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      nameBn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_bn'],
+      )!,
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      )!,
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $CustomCategoriesTable createAlias(String alias) {
+    return $CustomCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class CustomCategory extends DataClass implements Insertable<CustomCategory> {
+  final int id;
+  final String name;
+  final String nameBn;
+  final String icon;
+  final int color;
+  final int position;
+  const CustomCategory({
+    required this.id,
+    required this.name,
+    required this.nameBn,
+    required this.icon,
+    required this.color,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['name_bn'] = Variable<String>(nameBn);
+    map['icon'] = Variable<String>(icon);
+    map['color'] = Variable<int>(color);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  CustomCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return CustomCategoriesCompanion(
+      id: Value(id),
+      name: Value(name),
+      nameBn: Value(nameBn),
+      icon: Value(icon),
+      color: Value(color),
+      position: Value(position),
+    );
+  }
+
+  factory CustomCategory.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomCategory(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      nameBn: serializer.fromJson<String>(json['nameBn']),
+      icon: serializer.fromJson<String>(json['icon']),
+      color: serializer.fromJson<int>(json['color']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'nameBn': serializer.toJson<String>(nameBn),
+      'icon': serializer.toJson<String>(icon),
+      'color': serializer.toJson<int>(color),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  CustomCategory copyWith({
+    int? id,
+    String? name,
+    String? nameBn,
+    String? icon,
+    int? color,
+    int? position,
+  }) => CustomCategory(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    nameBn: nameBn ?? this.nameBn,
+    icon: icon ?? this.icon,
+    color: color ?? this.color,
+    position: position ?? this.position,
+  );
+  CustomCategory copyWithCompanion(CustomCategoriesCompanion data) {
+    return CustomCategory(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      nameBn: data.nameBn.present ? data.nameBn.value : this.nameBn,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      color: data.color.present ? data.color.value : this.color,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomCategory(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('nameBn: $nameBn, ')
+          ..write('icon: $icon, ')
+          ..write('color: $color, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, nameBn, icon, color, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomCategory &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.nameBn == this.nameBn &&
+          other.icon == this.icon &&
+          other.color == this.color &&
+          other.position == this.position);
+}
+
+class CustomCategoriesCompanion extends UpdateCompanion<CustomCategory> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String> nameBn;
+  final Value<String> icon;
+  final Value<int> color;
+  final Value<int> position;
+  const CustomCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.nameBn = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.color = const Value.absent(),
+    this.position = const Value.absent(),
+  });
+  CustomCategoriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    this.nameBn = const Value.absent(),
+    this.icon = const Value.absent(),
+    required int color,
+    this.position = const Value.absent(),
+  }) : name = Value(name),
+       color = Value(color);
+  static Insertable<CustomCategory> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? nameBn,
+    Expression<String>? icon,
+    Expression<int>? color,
+    Expression<int>? position,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (nameBn != null) 'name_bn': nameBn,
+      if (icon != null) 'icon': icon,
+      if (color != null) 'color': color,
+      if (position != null) 'position': position,
+    });
+  }
+
+  CustomCategoriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String>? nameBn,
+    Value<String>? icon,
+    Value<int>? color,
+    Value<int>? position,
+  }) {
+    return CustomCategoriesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      nameBn: nameBn ?? this.nameBn,
+      icon: icon ?? this.icon,
+      color: color ?? this.color,
+      position: position ?? this.position,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (nameBn.present) {
+      map['name_bn'] = Variable<String>(nameBn.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<int>(color.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('nameBn: $nameBn, ')
+          ..write('icon: $icon, ')
+          ..write('color: $color, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SubcategoriesTable extends Subcategories
+    with TableInfo<$SubcategoriesTable, Subcategory> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SubcategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _categoryKeyMeta = const VerificationMeta(
+    'categoryKey',
+  );
+  @override
+  late final GeneratedColumn<String> categoryKey = GeneratedColumn<String>(
+    'category_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timesUsedMeta = const VerificationMeta(
+    'timesUsed',
+  );
+  @override
+  late final GeneratedColumn<int> timesUsed = GeneratedColumn<int>(
+    'times_used',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, categoryKey, name, timesUsed];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'subcategories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Subcategory> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('category_key')) {
+      context.handle(
+        _categoryKeyMeta,
+        categoryKey.isAcceptableOrUnknown(
+          data['category_key']!,
+          _categoryKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryKeyMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('times_used')) {
+      context.handle(
+        _timesUsedMeta,
+        timesUsed.isAcceptableOrUnknown(data['times_used']!, _timesUsedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Subcategory map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Subcategory(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      categoryKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_key'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      timesUsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}times_used'],
+      )!,
+    );
+  }
+
+  @override
+  $SubcategoriesTable createAlias(String alias) {
+    return $SubcategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class Subcategory extends DataClass implements Insertable<Subcategory> {
+  final int id;
+
+  /// For built-in: the Category enum name. For custom: "custom_<id>".
+  final String categoryKey;
+  final String name;
+  final int timesUsed;
+  const Subcategory({
+    required this.id,
+    required this.categoryKey,
+    required this.name,
+    required this.timesUsed,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['category_key'] = Variable<String>(categoryKey);
+    map['name'] = Variable<String>(name);
+    map['times_used'] = Variable<int>(timesUsed);
+    return map;
+  }
+
+  SubcategoriesCompanion toCompanion(bool nullToAbsent) {
+    return SubcategoriesCompanion(
+      id: Value(id),
+      categoryKey: Value(categoryKey),
+      name: Value(name),
+      timesUsed: Value(timesUsed),
+    );
+  }
+
+  factory Subcategory.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Subcategory(
+      id: serializer.fromJson<int>(json['id']),
+      categoryKey: serializer.fromJson<String>(json['categoryKey']),
+      name: serializer.fromJson<String>(json['name']),
+      timesUsed: serializer.fromJson<int>(json['timesUsed']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'categoryKey': serializer.toJson<String>(categoryKey),
+      'name': serializer.toJson<String>(name),
+      'timesUsed': serializer.toJson<int>(timesUsed),
+    };
+  }
+
+  Subcategory copyWith({
+    int? id,
+    String? categoryKey,
+    String? name,
+    int? timesUsed,
+  }) => Subcategory(
+    id: id ?? this.id,
+    categoryKey: categoryKey ?? this.categoryKey,
+    name: name ?? this.name,
+    timesUsed: timesUsed ?? this.timesUsed,
+  );
+  Subcategory copyWithCompanion(SubcategoriesCompanion data) {
+    return Subcategory(
+      id: data.id.present ? data.id.value : this.id,
+      categoryKey: data.categoryKey.present
+          ? data.categoryKey.value
+          : this.categoryKey,
+      name: data.name.present ? data.name.value : this.name,
+      timesUsed: data.timesUsed.present ? data.timesUsed.value : this.timesUsed,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Subcategory(')
+          ..write('id: $id, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('name: $name, ')
+          ..write('timesUsed: $timesUsed')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, categoryKey, name, timesUsed);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Subcategory &&
+          other.id == this.id &&
+          other.categoryKey == this.categoryKey &&
+          other.name == this.name &&
+          other.timesUsed == this.timesUsed);
+}
+
+class SubcategoriesCompanion extends UpdateCompanion<Subcategory> {
+  final Value<int> id;
+  final Value<String> categoryKey;
+  final Value<String> name;
+  final Value<int> timesUsed;
+  const SubcategoriesCompanion({
+    this.id = const Value.absent(),
+    this.categoryKey = const Value.absent(),
+    this.name = const Value.absent(),
+    this.timesUsed = const Value.absent(),
+  });
+  SubcategoriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String categoryKey,
+    required String name,
+    this.timesUsed = const Value.absent(),
+  }) : categoryKey = Value(categoryKey),
+       name = Value(name);
+  static Insertable<Subcategory> custom({
+    Expression<int>? id,
+    Expression<String>? categoryKey,
+    Expression<String>? name,
+    Expression<int>? timesUsed,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (categoryKey != null) 'category_key': categoryKey,
+      if (name != null) 'name': name,
+      if (timesUsed != null) 'times_used': timesUsed,
+    });
+  }
+
+  SubcategoriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? categoryKey,
+    Value<String>? name,
+    Value<int>? timesUsed,
+  }) {
+    return SubcategoriesCompanion(
+      id: id ?? this.id,
+      categoryKey: categoryKey ?? this.categoryKey,
+      name: name ?? this.name,
+      timesUsed: timesUsed ?? this.timesUsed,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (categoryKey.present) {
+      map['category_key'] = Variable<String>(categoryKey.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (timesUsed.present) {
+      map['times_used'] = Variable<int>(timesUsed.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SubcategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('categoryKey: $categoryKey, ')
+          ..write('name: $name, ')
+          ..write('timesUsed: $timesUsed')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3353,6 +4041,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GoalDepositsTable goalDeposits = $GoalDepositsTable(this);
   late final $CardsTable cards = $CardsTable(this);
   late final $SmsSeenTable smsSeen = $SmsSeenTable(this);
+  late final $CustomCategoriesTable customCategories = $CustomCategoriesTable(
+    this,
+  );
+  late final $SubcategoriesTable subcategories = $SubcategoriesTable(this);
   late final Index entriesHappenedAt = Index(
     'entries_happened_at',
     'CREATE INDEX entries_happened_at ON entries (happened_at)',
@@ -3381,6 +4073,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     goalDeposits,
     cards,
     smsSeen,
+    customCategories,
+    subcategories,
     entriesHappenedAt,
     entriesCategory,
     entriesAccount,
@@ -5532,6 +6226,420 @@ typedef $$SmsSeenTableProcessedTableManager =
       SmsSeenData,
       PrefetchHooks Function()
     >;
+typedef $$CustomCategoriesTableCreateCompanionBuilder =
+    CustomCategoriesCompanion Function({
+      Value<int> id,
+      required String name,
+      Value<String> nameBn,
+      Value<String> icon,
+      required int color,
+      Value<int> position,
+    });
+typedef $$CustomCategoriesTableUpdateCompanionBuilder =
+    CustomCategoriesCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<String> nameBn,
+      Value<String> icon,
+      Value<int> color,
+      Value<int> position,
+    });
+
+class $$CustomCategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomCategoriesTable> {
+  $$CustomCategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameBn => $composableBuilder(
+    column: $table.nameBn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomCategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomCategoriesTable> {
+  $$CustomCategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameBn => $composableBuilder(
+    column: $table.nameBn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomCategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomCategoriesTable> {
+  $$CustomCategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get nameBn =>
+      $composableBuilder(column: $table.nameBn, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<int> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$CustomCategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomCategoriesTable,
+          CustomCategory,
+          $$CustomCategoriesTableFilterComposer,
+          $$CustomCategoriesTableOrderingComposer,
+          $$CustomCategoriesTableAnnotationComposer,
+          $$CustomCategoriesTableCreateCompanionBuilder,
+          $$CustomCategoriesTableUpdateCompanionBuilder,
+          (
+            CustomCategory,
+            BaseReferences<
+              _$AppDatabase,
+              $CustomCategoriesTable,
+              CustomCategory
+            >,
+          ),
+          CustomCategory,
+          PrefetchHooks Function()
+        > {
+  $$CustomCategoriesTableTableManager(
+    _$AppDatabase db,
+    $CustomCategoriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomCategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomCategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomCategoriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> nameBn = const Value.absent(),
+                Value<String> icon = const Value.absent(),
+                Value<int> color = const Value.absent(),
+                Value<int> position = const Value.absent(),
+              }) => CustomCategoriesCompanion(
+                id: id,
+                name: name,
+                nameBn: nameBn,
+                icon: icon,
+                color: color,
+                position: position,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                Value<String> nameBn = const Value.absent(),
+                Value<String> icon = const Value.absent(),
+                required int color,
+                Value<int> position = const Value.absent(),
+              }) => CustomCategoriesCompanion.insert(
+                id: id,
+                name: name,
+                nameBn: nameBn,
+                icon: icon,
+                color: color,
+                position: position,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CustomCategoriesTable, CustomCategory>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CustomCategoriesTable,
+                    CustomCategory
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomCategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomCategoriesTable,
+      CustomCategory,
+      $$CustomCategoriesTableFilterComposer,
+      $$CustomCategoriesTableOrderingComposer,
+      $$CustomCategoriesTableAnnotationComposer,
+      $$CustomCategoriesTableCreateCompanionBuilder,
+      $$CustomCategoriesTableUpdateCompanionBuilder,
+      (
+        CustomCategory,
+        BaseReferences<_$AppDatabase, $CustomCategoriesTable, CustomCategory>,
+      ),
+      CustomCategory,
+      PrefetchHooks Function()
+    >;
+typedef $$SubcategoriesTableCreateCompanionBuilder =
+    SubcategoriesCompanion Function({
+      Value<int> id,
+      required String categoryKey,
+      required String name,
+      Value<int> timesUsed,
+    });
+typedef $$SubcategoriesTableUpdateCompanionBuilder =
+    SubcategoriesCompanion Function({
+      Value<int> id,
+      Value<String> categoryKey,
+      Value<String> name,
+      Value<int> timesUsed,
+    });
+
+class $$SubcategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $SubcategoriesTable> {
+  $$SubcategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get timesUsed => $composableBuilder(
+    column: $table.timesUsed,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SubcategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SubcategoriesTable> {
+  $$SubcategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get timesUsed => $composableBuilder(
+    column: $table.timesUsed,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SubcategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SubcategoriesTable> {
+  $$SubcategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryKey => $composableBuilder(
+    column: $table.categoryKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get timesUsed =>
+      $composableBuilder(column: $table.timesUsed, builder: (column) => column);
+}
+
+class $$SubcategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SubcategoriesTable,
+          Subcategory,
+          $$SubcategoriesTableFilterComposer,
+          $$SubcategoriesTableOrderingComposer,
+          $$SubcategoriesTableAnnotationComposer,
+          $$SubcategoriesTableCreateCompanionBuilder,
+          $$SubcategoriesTableUpdateCompanionBuilder,
+          (
+            Subcategory,
+            BaseReferences<_$AppDatabase, $SubcategoriesTable, Subcategory>,
+          ),
+          Subcategory,
+          PrefetchHooks Function()
+        > {
+  $$SubcategoriesTableTableManager(_$AppDatabase db, $SubcategoriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SubcategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SubcategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SubcategoriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> categoryKey = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> timesUsed = const Value.absent(),
+              }) => SubcategoriesCompanion(
+                id: id,
+                categoryKey: categoryKey,
+                name: name,
+                timesUsed: timesUsed,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String categoryKey,
+                required String name,
+                Value<int> timesUsed = const Value.absent(),
+              }) => SubcategoriesCompanion.insert(
+                id: id,
+                categoryKey: categoryKey,
+                name: name,
+                timesUsed: timesUsed,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SubcategoriesTable, Subcategory>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SubcategoriesTable,
+                    Subcategory
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SubcategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SubcategoriesTable,
+      Subcategory,
+      $$SubcategoriesTableFilterComposer,
+      $$SubcategoriesTableOrderingComposer,
+      $$SubcategoriesTableAnnotationComposer,
+      $$SubcategoriesTableCreateCompanionBuilder,
+      $$SubcategoriesTableUpdateCompanionBuilder,
+      (
+        Subcategory,
+        BaseReferences<_$AppDatabase, $SubcategoriesTable, Subcategory>,
+      ),
+      Subcategory,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5550,4 +6658,8 @@ class $AppDatabaseManager {
       $$CardsTableTableManager(_db, _db.cards);
   $$SmsSeenTableTableManager get smsSeen =>
       $$SmsSeenTableTableManager(_db, _db.smsSeen);
+  $$CustomCategoriesTableTableManager get customCategories =>
+      $$CustomCategoriesTableTableManager(_db, _db.customCategories);
+  $$SubcategoriesTableTableManager get subcategories =>
+      $$SubcategoriesTableTableManager(_db, _db.subcategories);
 }

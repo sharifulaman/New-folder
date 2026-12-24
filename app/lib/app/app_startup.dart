@@ -47,6 +47,7 @@ class _AppStartupState extends ConsumerState<AppStartup> {
       final schedule = ref.read(phoneScheduleProvider);
       await schedule.setUpdateCheck(on: true, wifiDownload: s.autoUpdate);
       if (s.nightlySummary) await schedule.setNightlySummary(true);
+      await schedule.setDriveBackup(s.driveBackupOn);
 
       final route = await _channel.invokeMethod<String>('takeRoute');
       if (route != null) {
@@ -67,7 +68,13 @@ class _AppStartupState extends ConsumerState<AppStartup> {
       }
       if (patch != null) await prefs.setInt('lastPatch', patch);
 
-      if (s.emailOn) await ref.read(gmailReaderProvider).sync(days: 7);
+      if (s.emailOn) {
+        try {
+          await ref.read(gmailReaderProvider).sync(days: 7);
+        } catch (_) {
+          // Auth expired or no internet — the user can reconnect in Settings.
+        }
+      }
     } on MissingPluginException {
       // Tests and desktop: no Android here.
     } catch (_) {

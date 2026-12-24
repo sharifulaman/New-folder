@@ -7,6 +7,7 @@ import '../core/dates.dart';
 import '../core/theme_mix.dart';
 import '../core/money_rules.dart';
 import 'account_repository.dart';
+import 'category_repository.dart';
 import '../vault/card_secrets.dart';
 import 'banks.dart';
 import 'card_repository.dart';
@@ -27,6 +28,8 @@ final banksProvider = FutureProvider<List<Bank>>((ref) => loadBanks());
 
 final entryRepositoryProvider = Provider((ref) => EntryRepository(ref.watch(databaseProvider)));
 final accountRepositoryProvider = Provider((ref) => AccountRepository(ref.watch(databaseProvider)));
+final categoryRepositoryProvider = Provider((ref) => CategoryRepository(ref.watch(databaseProvider)));
+final allCategoriesProvider = StreamProvider((ref) => ref.watch(categoryRepositoryProvider).watchAllCategories());
 
 /// Settings that screens react to. Changing one rebuilds the screens that watch it.
 class SettingsState {

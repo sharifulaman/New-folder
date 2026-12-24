@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/add/add_entry_page.dart';
+import '../features/add/scan_receipt_page.dart';
+import '../features/ai/assistant_page.dart';
 import '../features/accounts/accounts_page.dart';
 import '../features/check/check_page.dart';
 import '../features/entries/entries_page.dart';
@@ -14,7 +16,9 @@ import '../features/settings/app_colours_page.dart';
 import '../features/settings/category_colours_page.dart';
 import '../features/settings/app_icon_page.dart';
 import '../features/settings/app_update_page.dart';
+import '../features/settings/manage_categories_page.dart';
 import '../features/settings/backup_page.dart';
+import '../features/settings/budget_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/start/allow_sms_page.dart';
 import '../features/settings/passcode_page.dart';
@@ -60,6 +64,10 @@ final router = GoRouter(
       path: '/add',
       builder: (_, s) => AddEntryPage(editId: int.tryParse(s.uri.queryParameters['edit'] ?? '')),
     ),
+    GoRoute(
+      path: '/scan',
+      builder: (_, __) => const ScanReceiptPage(),
+    ),
     GoRoute(path: '/voice', builder: (_, __) => const VoicePage()),
     GoRoute(path: '/goal/new', builder: (_, __) => const NewGoalPage()),
     GoRoute(path: '/goal/:id', builder: (_, s) => GoalPlanPage(goalId: int.parse(s.pathParameters['id']!))),
@@ -69,7 +77,10 @@ final router = GoRouter(
     GoRoute(path: '/settings/colours', builder: (_, __) => const AppColoursPage()),
     GoRoute(path: '/settings/chart-colours', builder: (_, __) => const CategoryColoursPage()),
     GoRoute(path: '/settings/icon', builder: (_, __) => const AppIconPage()),
+    GoRoute(path: '/settings/categories', builder: (_, __) => const ManageCategoriesPage()),
     GoRoute(path: '/settings/backup', builder: (_, __) => const BackupPage()),
+    GoRoute(path: '/assistant', builder: (_, __) => const AssistantPage()),
+    GoRoute(path: '/settings/budgets', builder: (_, __) => const BudgetPage()),
     GoRoute(path: '/settings/passcode', builder: (_, __) => const PasscodePage()),
     GoRoute(
       path: '/settings/update',
