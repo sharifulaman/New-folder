@@ -1,9 +1,0 @@
-[workspace]
-resolver = "2"
-members = ["crates/battery-core", "crates/taskbar-row", "src-tauri"]
-default-members = ["crates/battery-core", "crates/taskbar-row", "src-tauri"]
-
-[profile.release]
-strip = true
-lto = "thin"
-codegen-units = 4
