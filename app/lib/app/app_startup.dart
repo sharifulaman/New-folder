@@ -3,10 +3,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/categories.dart';
 import '../data/providers.dart';
 import '../email/gmail_reader.dart';
 import '../platform/phone_schedule.dart';
 import '../update/patch_service.dart';
+import '../update/update_service.dart';
 import 'router.dart';
 
 /// Things done once when the app opens, behind the screens:
@@ -42,9 +44,11 @@ class _AppStartupState extends ConsumerState<AppStartup> {
   Future<void> _run() async {
     try {
       final s = ref.read(settingsProvider);
+      CategoryColours.applyCustom(s.categoryColours);
       final schedule = ref.read(phoneScheduleProvider);
       await schedule.setUpdateCheck(on: true, wifiDownload: s.autoUpdate);
       if (s.nightlySummary) await schedule.setNightlySummary(true);
+      await schedule.setDriveBackup(s.driveBackupOn);
 
       final route = await _channel.invokeMethod<String>('takeRoute');
       if (route != null) {
@@ -65,7 +69,29 @@ class _AppStartupState extends ConsumerState<AppStartup> {
       }
       if (patch != null) await prefs.setInt('lastPatch', patch);
 
-      if (s.emailOn) await ref.read(gmailReaderProvider).sync(days: 7);
+      if (s.tellUpdate) {
+        try {
+          final info = await ref.read(updateServiceProvider).check().timeout(const Duration(seconds: 20));
+          if (info != null && prefs.getInt('notifiedBuild') != info.build) {
+            await prefs.setInt('notifiedBuild', info.build);
+            final bn = s.bangla;
+            await _channel.invokeMethod('notify', {
+              'title': bn ? 'নতুন ভার্সন এসেছে' : 'New Takzo version',
+              'body': bn ? 'সেটিংস > অ্যাপ আপডেটে গিয়ে ইনস্টল করুন।' : 'Settings > App update to install.',
+            });
+          }
+        } catch (_) {
+          // Offline or no release yet.
+        }
+      }
+
+      if (s.emailOn) {
+        try {
+          await ref.read(gmailReaderProvider).sync(days: 7);
+        } catch (_) {
+          // Auth expired or no internet — the user can reconnect in Settings.
+        }
+      }
     } on MissingPluginException {
       // Tests and desktop: no Android here.
     } catch (_) {

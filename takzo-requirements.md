@@ -659,6 +659,35 @@ None of these are in version 1. Sorted by how useful they are for the work they 
 
 **Best first three:** Dhar khata, card bill reminder and fee counter. They are small, and the app already has the data.
 
+### Requirements for the first five additions
+
+These are planned features, not part of version 1. Build the first three before the last two. Keep all records on the phone in the encrypted database, support English and Bangla, and use the existing Settings, notifications, money, and account patterns.
+
+1. **Dhar khata (loans and IOUs)**
+   - Record whether money was lent or borrowed, the person's name, amount, date, optional note, and optional due date.
+   - Record partial or full repayments and show the remaining balance and whether the debt is settled.
+   - Let the user create a loan from a matching Please check item, but ask them to confirm the person and details. Never count lending or repayment as ordinary spending or income.
+
+2. **Card bill reminders**
+   - Let the user set a credit card payment due date and reminder timing, defaulting to three days before the due date.
+   - Send a local notification and allow the user to mark the bill paid or snooze the reminder.
+   - Do not store CVV, PIN, OTP, or online banking credentials. Use only card and due-date details already permitted for the vault.
+
+3. **Fee counter**
+   - Show monthly totals for fees charged by bKash, Nagad, and supported banks, with a breakdown by provider and fee type when known.
+   - Count fees only when they are explicitly present in a parsed message or entered by the user; do not estimate missing fees.
+   - Keep fees separate from the transferred amount so transfers are not misreported as spending.
+
+4. **Recurring bills**
+   - Let the user define a bill name, amount, frequency, next due date, category, and optional account.
+   - Show upcoming bills and send an optional local reminder before the due date.
+   - Ask for confirmation before creating an expense entry; do not silently record a payment or assume a bill was paid.
+
+5. **Salary day plan**
+   - Let the user set an expected salary amount and pay date, then allocate amounts to bills, savings, and other planned needs.
+   - Show the remaining unallocated amount and a daily spending guide for the days until the next salary date.
+   - Treat the guide as a planning estimate only. Never create transactions automatically or change balances based on the plan.
+
 ---
 
 ## 17. Still to decide

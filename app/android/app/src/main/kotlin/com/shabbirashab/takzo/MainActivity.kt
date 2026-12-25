@@ -62,6 +62,10 @@ class MainActivity : FlutterFragmentActivity() {
                     UpdateWorker.configure(applicationContext, call.argument<Boolean>("on") == true)
                     result.success(null)
                 }
+                "setDriveBackup" -> {
+                    DriveBackupWorker.configure(applicationContext, call.arguments == true)
+                    result.success(null)
+                }
                 "takeRoute" -> {
                     result.success(pendingRoute)
                     pendingRoute = null

@@ -11,6 +11,7 @@ import '../../core/month_summary.dart';
 import '../../core/money.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../widgets/amount_dialog.dart';
 import '../../widgets/widgets.dart';
 import 'goal_texts.dart';
 
@@ -103,13 +104,15 @@ class _GoalsPageState extends ConsumerState<GoalsPage> {
       savedText: 'Tk ${formatWhole(g.saved, bangla: bangla)}',
       priceText: 'saved of ${formatWhole(g.price, bangla: bangla)}',
       percent: percent,
-      addLabel: '+ Add Tk 1,000',
+      addLabel: '+ Add savings',
       onTap: () => open('/goal/${g.id}'),
       onAdd: () async {
+        final v = await askAmount(context, title: 'Add to ${g.name}', initial: 100000);
+        if (v == null || v <= 0 || !context.mounted) return;
         final repo = ref.read(goalRepositoryProvider);
         final messenger = ScaffoldMessenger.of(context);
-        final id = await repo.deposit(g.id, 100000);
-        showUndoSnack(messenger, 'Added Tk 1,000 to ${g.name}', () => repo.undoDeposit(id));
+        final id = await repo.deposit(g.id, v);
+        showUndoSnack(messenger, 'Added Tk ${formatWhole(v, bangla: bangla)} to ${g.name}', () => repo.undoDeposit(id));
       },
     );
   }

@@ -43,7 +43,7 @@ Future<void> summaryWorkerMain() async {
       final entries = await EntryRepository(db).watchBetween(today, today.add(const Duration(days: 1))).first;
       final (title, body) = nightlySummaryText(
         spentToday: spentOf(entries),
-        dailyLimit: prefs.getInt('dailyLimit') ?? 150000,
+        dailyLimit: prefs.getInt('dailyLimit') ?? 0,
         bangla: prefs.getString('language') == 'bn',
       );
       await channel.invokeMethod('notify', {'title': title, 'body': body});

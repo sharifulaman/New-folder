@@ -11,7 +11,7 @@ export 'tables.dart';
 
 part 'database.g.dart';
 
-@DriftDatabase(tables: [Accounts, Entries, MerchantRules, Goals, GoalDeposits, Cards, SmsSeen])
+@DriftDatabase(tables: [Accounts, Entries, MerchantRules, Goals, GoalDeposits, Cards, SmsSeen, CustomCategories, Subcategories])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -22,7 +22,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.memory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -32,8 +32,12 @@ class AppDatabase extends _$AppDatabase {
           await into(accounts).insert(
               AccountsCompanion.insert(bankId: 'cash', kind: AccountKind.cash));
         },
-        // Every future change to a table adds a step here, with a test.
-        onUpgrade: (m, from, to) async {},
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(customCategories);
+            await m.createTable(subcategories);
+          }
+        },
         beforeOpen: (details) async => customStatement('PRAGMA foreign_keys = ON'),
       );
 }

@@ -6,7 +6,8 @@
 ///  3. Create an OAuth client "Android": package com.shabbirashab.takzo + the SHA-1 of your signing key.
 ///  4. Create an OAuth client "Web application" and paste its client id below.
 /// While the project is in "Testing", Google asks you to sign in again about every 7 days.
-const kGoogleWebClientId = '';
+/// Must be the Web application client ID used for Gmail authorization. Client IDs are public.
+const kGoogleWebClientId = '178146629037-knva29kf73ufgkcnn71u0ab67bkapaur.apps.googleusercontent.com';
 
 /// Email addresses banks send from. Only these are searched. ASSUMPTION: not checked against real
 /// bank emails yet; add or fix a domain when a bank's email is missed.

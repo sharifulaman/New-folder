@@ -14,10 +14,11 @@ class DocBar {
 }
 
 class DocCategory {
-  const DocCategory(this.category, this.paisa, this.percent);
+  const DocCategory(this.category, this.paisa, this.percent, {this.budget = 0});
   final Category category;
   final int paisa;
   final int percent;
+  final int budget;
 }
 
 class DocRow {
@@ -89,6 +90,7 @@ ReportDoc buildReportDoc({
   required bool bangla,
   required bool includeAll,
   required String Function(int accountId) accountName,
+  int Function(String categoryKey)? categoryBudget,
 }) {
   final weekly = report.period == ReportPeriod.week;
   final from = report.bars.first.start;
@@ -156,7 +158,9 @@ ReportDoc buildReportDoc({
         ),
     ],
     categories: [
-      for (final c in cats) DocCategory(c.key, c.value, report.total == 0 ? 0 : (c.value * 100 / report.total).round()),
+      for (final c in cats)
+        DocCategory(c.key, c.value, report.total == 0 ? 0 : (c.value * 100 / report.total).round(),
+            budget: categoryBudget?.call(c.key.name) ?? 0),
     ],
     total: _money(report.total, bangla),
     rows: rows,

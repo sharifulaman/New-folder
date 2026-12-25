@@ -7,7 +7,7 @@ class AppSettings {
   AppSettings(this._p);
   final SharedPreferences _p;
 
-  int get dailyLimit => _p.getInt('dailyLimit') ?? 150000; // Tk 1,500
+  int get dailyLimit => _p.getInt('dailyLimit') ?? 0;
   String get language => _p.getString('language') ?? 'en';
   Look get look => Look.values.byName(_p.getString('look') ?? 'auto');
   bool get onboarded => _p.getBool('onboarded') ?? false;
@@ -19,6 +19,10 @@ class AppSettings {
 
   /// How much less per day the user chose to spend for a goal (paisa). 0 = no change.
   int goalLess(int goalId) => _p.getInt('goalLess_$goalId') ?? 0;
+
+  /// Monthly budget for a category, in paisa. 0 = no budget.
+  int categoryBudget(String categoryKey) => _p.getInt('budget_$categoryKey') ?? 0;
+  Future<void> setCategoryBudget(String categoryKey, int paisa) => _p.setInt('budget_$categoryKey', paisa);
 
   /// The one-time "Bangla voice may need internet" note.
   bool get voiceNoticeSeen => _p.getBool('voiceNoticeSeen') ?? false;
@@ -34,6 +38,8 @@ class AppSettings {
 
   bool get nightlySummary => _p.getBool('nightlySummary') ?? false;
   bool get emailOn => _p.getBool('emailOn') ?? false;
+  bool get driveBackupOn => _p.getBool('driveBackupOn') ?? false;
+  String get driveBackupPassword => _p.getString('driveBackupPassword') ?? '';
   bool get autoUpdate => _p.getBool('autoUpdate') ?? true;
   bool get tellUpdate => _p.getBool('tellUpdate') ?? true;
 
@@ -56,9 +62,15 @@ class AppSettings {
     await _p.setInt('themePreset', preset);
   }
 
+  /// Custom category colours, "AARRGGBB,AARRGGBB,..." for the 8 categories. Empty = design colours.
+  String get categoryColours => _p.getString('categoryColours') ?? '';
+  Future<void> setCategoryColours(String v) => _p.setString('categoryColours', v);
+
   Future<void> setAppIcon(String v) => _p.setString('appIcon', v);
   Future<void> setNightlySummary(bool v) => _p.setBool('nightlySummary', v);
   Future<void> setEmailOn(bool v) => _p.setBool('emailOn', v);
+  Future<void> setDriveBackupOn(bool v) => _p.setBool('driveBackupOn', v);
+  Future<void> setDriveBackupPassword(String v) => _p.setString('driveBackupPassword', v);
   Future<void> setAutoUpdate(bool v) => _p.setBool('autoUpdate', v);
   Future<void> setTellUpdate(bool v) => _p.setBool('tellUpdate', v);
   Future<void> setSeenIntro(bool v) => _p.setBool('seenIntro', v);

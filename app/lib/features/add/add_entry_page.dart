@@ -25,6 +25,7 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
   int _tab = 0; // 0 spent, 1 received, 2 moved
   String _amount = '';
   Category? _category;
+  String? _customCategoryKey;
   int? _fromId;
   int? _toId;
   final _title = TextEditingController();
@@ -74,10 +75,10 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
     final repo = ref.read(entryRepositoryProvider);
     final kind = _kinds[_tab];
     final from = await _defaultAccountId();
-    final cat = kind == EntryKind.transfer ? 'other' : (_category ?? Category.other).name;
+    final cat = kind == EntryKind.transfer ? 'other' : (_customCategoryKey ?? (_category ?? Category.other).name);
     final name = ref.read(accountNameProvider);
     final defaultTitle = switch (kind) {
-      EntryKind.expense => (_category ?? Category.other).en,
+      EntryKind.expense => _customCategoryKey != null ? _title.text.trim() : (_category ?? Category.other).en,
       EntryKind.income => 'Received',
       EntryKind.transfer => _toId == null ? 'Moved' : 'Moved to ${name(_toId!)}',
     };
@@ -105,6 +106,40 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
       );
     }
     await ref.read(settingsProvider).setLastAccountId(from);
+    if (kind == EntryKind.expense && title.isNotEmpty && title != defaultTitle) {
+      final catRepo = ref.read(categoryRepositoryProvider);
+      final existing = await catRepo.getSubcategories(cat);
+      final match = existing.where((s) => s.name.toLowerCase() == title.toLowerCase()).firstOrNull;
+      if (match != null) {
+        await catRepo.bumpSubcategory(match.id);
+      } else {
+        await catRepo.addSubcategory(cat, title);
+      }
+    }
+    if (mounted && kind == EntryKind.expense) {
+      final budget = ref.read(settingsProvider).categoryBudget(cat);
+      if (budget > 0) {
+        final entries = ref.read(allEntriesProvider).value ?? const [];
+        final now = DateTime.now();
+        final monthStart = DateTime(now.year, now.month);
+        final spent = entries
+            .where((e) => e.category == cat && !e.happenedAt.isBefore(monthStart))
+            .fold<int>(0, (sum, e) => sum + e.amount) + amount;
+        if (spent >= budget) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: Colors.red,
+            content: Text('Budget exceeded for ${Category.fromId(cat).en}!'),
+          ));
+        } else if (spent >= budget * 0.8) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: Colors.orange,
+            content: Text('${Category.fromId(cat).en} budget: ${((spent * 100) ~/ budget)}% used'),
+          ));
+        }
+      }
+    }
     if (mounted) context.pop();
   }
 
@@ -135,12 +170,23 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
             title: widget.editId != null ? 'Edit entry' : 'Add by hand',
             trailing: widget.editId != null
                 ? null
-                : RoundIconButton(
-                    icon: Icons.mic,
-                    label: 'Add by voice',
-                    background: context.colors.control,
-                    color: context.colors.text,
-                    onPressed: () => context.pushReplacement('/voice')),
+                : Row(mainAxisSize: MainAxisSize.min, children: [
+                    RoundIconButton(
+                      icon: Icons.document_scanner_outlined,
+                      label: 'Scan receipt',
+                      background: context.colors.control,
+                      color: context.colors.text,
+                      onPressed: () => context.push('/scan'),
+                    ),
+                    const SizedBox(width: 8),
+                    RoundIconButton(
+                      icon: Icons.mic,
+                      label: 'Add by voice',
+                      background: context.colors.control,
+                      color: context.colors.text,
+                      onPressed: () => context.pushReplacement('/voice'),
+                    ),
+                  ]),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -151,12 +197,13 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
                   index: _tab,
                   onChanged: (i) => setState(() => _tab = i),
                 ),
-                if (widget.editId != null)
+                if (_category != null || _customCategoryKey != null || widget.editId != null)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(kPagePadding, 16, kPagePadding, 0),
-                    child: TextField(
+                    padding: const EdgeInsets.fromLTRB(kPagePadding, 12, kPagePadding, 0),
+                    child: _SubcategoryField(
                       controller: _title,
-                      decoration: const InputDecoration(labelText: 'What for?'),
+                      categoryKey: _customCategoryKey ?? _category?.name ?? 'other',
+                      onItemSelected: (name) => setState(() => _title.text = name),
                     ),
                   ),
                 Padding(
@@ -166,7 +213,13 @@ class _AddEntryPageState extends ConsumerState<AddEntryPage> {
                   ),
                 ),
                 if (!isMove)
-                  CategoryGrid(selected: _category, onSelect: (cat) => setState(() => _category = cat), bangla: bangla),
+                  CategoryGrid(
+                    selected: _customCategoryKey == null ? _category : null,
+                    selectedKey: _customCategoryKey,
+                    onSelect: (cat) => setState(() { _category = cat; _customCategoryKey = null; }),
+                    onSelectKey: (ac) => setState(() { _category = null; _customCategoryKey = ac.key; }),
+                    bangla: bangla,
+                  ),
                 const SizedBox(height: 12),
                 _AccountRow(
                   label: isMove ? 'From' : (_tab == 1 ? 'Into' : 'From'),
@@ -236,6 +289,71 @@ class _AccountRow extends StatelessWidget {
           ]),
         ),
       ),
+    );
+  }
+}
+
+/// Text field with autocomplete for subcategory item names (e.g. "চা" under Food).
+/// Saves new items automatically when the user types a new name and saves the entry.
+class _SubcategoryField extends ConsumerStatefulWidget {
+  const _SubcategoryField({required this.controller, required this.categoryKey, required this.onItemSelected});
+  final TextEditingController controller;
+  final String categoryKey;
+  final ValueChanged<String> onItemSelected;
+
+  @override
+  ConsumerState<_SubcategoryField> createState() => _SubcategoryFieldState();
+}
+
+class _SubcategoryFieldState extends ConsumerState<_SubcategoryField> {
+  List<Subcategory> _suggestions = [];
+  String _lastKey = '';
+
+  @override
+  void didUpdateWidget(_SubcategoryField old) {
+    super.didUpdateWidget(old);
+    if (old.categoryKey != widget.categoryKey) _loadSuggestions();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSuggestions();
+  }
+
+  Future<void> _loadSuggestions() async {
+    _lastKey = widget.categoryKey;
+    final subs = await ref.read(categoryRepositoryProvider).getSubcategories(widget.categoryKey);
+    if (mounted && _lastKey == widget.categoryKey) setState(() => _suggestions = subs);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Autocomplete<String>(
+      optionsBuilder: (v) {
+        final text = v.text.toLowerCase().trim();
+        if (text.isEmpty) return _suggestions.map((s) => s.name).take(5);
+        return _suggestions.map((s) => s.name).where((n) => n.toLowerCase().contains(text)).take(5);
+      },
+      onSelected: widget.onItemSelected,
+      fieldViewBuilder: (ctx, ctl, focus, onSubmit) {
+        // Sync with the external controller.
+        if (ctl.text != widget.controller.text) ctl.text = widget.controller.text;
+        ctl.addListener(() {
+          if (widget.controller.text != ctl.text) widget.controller.text = ctl.text;
+        });
+        return TextField(
+          controller: ctl,
+          focusNode: focus,
+          decoration: InputDecoration(
+            labelText: 'What for?',
+            hintText: _suggestions.isEmpty ? null : _suggestions.first.name,
+            suffixIcon: _suggestions.isEmpty
+                ? null
+                : IconButton(icon: const Icon(Icons.arrow_drop_down, size: 20), onPressed: () {}),
+          ),
+        );
+      },
     );
   }
 }

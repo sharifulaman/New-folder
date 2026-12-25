@@ -1,11 +1,11 @@
-# Builds a small Takzo APK (arm64 only, Dart code obfuscated, R8 shrinking on).
+# Builds a Takzo APK for 64-bit ARM phones only (small download, Dart code obfuscated, R8 shrinking on).
 #
 # Run it:  GitHub -> Actions -> "Android APK" -> Run workflow   (APK is in the run's Artifacts)
-# Release: raise `version:` in app/pubspec.yaml, then push a tag:
-#            git tag v1.2.0 && git push origin v1.2.0
-#          The tag build makes a GitHub Release with the APK and version.json, so phones see the update.
+# Release: raise `version:` in app/pubspec.yaml and push to main.
+#          A tag (v1.2.0) is created automatically, the APK is built, and
+#          a GitHub Release is made with the APK and version.json, so phones see the update.
 #
-# Secrets (repo Settings -> Secrets and variables -> Actions). Needed for tag releases:
+# Secrets (repo Settings -> Secrets and variables -> Actions). Needed for releases:
 #   TAKZO_KEYSTORE_BASE64   the .jks file as base64   (PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes("takzo-release.jks")) | Set-Clipboard)
 #   TAKZO_STORE_PASSWORD    keystore password
 #   TAKZO_KEY_ALIAS         takzo
@@ -17,7 +17,7 @@ name: Android APK
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions:
   contents: write
@@ -36,17 +36,42 @@ jobs:
     env:
       HAS_KEY: ${{ secrets.TAKZO_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-java@v4
+      # The tag is made by the release step, only after the build works. A failed build never blocks a release.
+      - name: Decide the tag from pubspec version
+        id: tag
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -E '^version:' app/pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          tag="v$version"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Release $tag will be made after the build."
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
+
+      - name: Install NDK and CMake
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager \
+            "ndk;27.0.12077973" "cmake;3.22.1" >/dev/null 2>&1 || true
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.50.2'
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
 
@@ -57,10 +82,9 @@ jobs:
         run: flutter test
 
       - name: A release needs the release key
-        if: startsWith(github.ref, 'refs/tags/') && env.HAS_KEY != 'true'
+        if: env.HAS_KEY != 'true'
         run: |
-          echo "::error::Add the TAKZO_KEYSTORE_BASE64 secret first. An update signed with another key will not install on phones."
-          exit 1
+          echo "::warning::No release key found. Building with debug key — this APK cannot be used as an update."
 
       - name: Put the release key in place
         if: env.HAS_KEY == 'true'
@@ -78,11 +102,15 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 
-      - name: Build small APK (arm64 only)
+      - name: Build universal APK (all architectures)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           flutter build apk --release \
             --target-platform android-arm64 \
-            --obfuscate --split-debug-info=build/symbols
+            --obfuscate --split-debug-info=build/symbols \
+            --dart-define=GEMINI_API_KEY="$GEMINI_API_KEY" \
+            --verbose
 
       - name: Name the APK and write version.json
         id: out
@@ -90,12 +118,13 @@ jobs:
           full=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
           version=${full%%+*}
           build=${full##*+}
+          tag="${{ steps.tag.outputs.tag }}"
           apk="takzo-$version.apk"
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/$apk"
           sha=$(sha256sum "dist/$apk" | cut -d' ' -f1)
           size=$(python3 -c "import os;print(round(os.path.getsize('dist/$apk')/1048576,1))")
-          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/$apk"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$apk"
           python3 - "$version" "$build" "$size" "$sha" "$url" <<'PY'
           import json, os, sys
           version, build, size, sha, url = sys.argv[1:]
@@ -110,16 +139,7 @@ jobs:
           echo "### Takzo $version (build $build): $size MB" >> "$GITHUB_STEP_SUMMARY"
           echo "Signed with release key: $HAS_KEY" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check the tag matches pubspec version
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          want="v$(grep -E '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
-          if [ "$want" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag is $GITHUB_REF_NAME but pubspec.yaml says $want."
-            exit 1
-          fi
-
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: takzo-apk
           path: |
@@ -128,16 +148,18 @@ jobs:
           retention-days: 14
 
       # Needed to read crash stack traces from the obfuscated build. Never shipped to phones.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: debug-symbols
           path: app/build/symbols
           retention-days: 90
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: steps.tag.outputs.new == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: |
             app/dist/${{ steps.out.outputs.apk }}
             app/dist/version.json

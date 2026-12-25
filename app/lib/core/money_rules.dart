@@ -26,9 +26,9 @@ enum LimitStatus { fine, careful, over }
 
 /// Green above 30% left, yellow at 30% or less, red when over.
 LimitStatus limitStatus({required int dailyLimit, required int spentToday}) {
+  if (dailyLimit <= 0) return LimitStatus.fine;
   final left = leftToday(dailyLimit: dailyLimit, spentToday: spentToday);
   if (left < 0) return LimitStatus.over;
-  if (dailyLimit <= 0) return LimitStatus.over;
   return left * 10 > dailyLimit * 3 ? LimitStatus.fine : LimitStatus.careful;
 }
 
