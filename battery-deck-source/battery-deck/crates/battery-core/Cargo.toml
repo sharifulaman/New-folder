@@ -1,0 +1,40 @@
+[package]
+name = "battery-core"
+version = "0.1.2"
+edition = "2021"
+publish = false
+
+[features]
+default = ["vendor-hid"]
+# Direct USB/Bluetooth HID access for vendor protocols.
+vendor-hid = ["dep:hidapi"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# Linux does not need it: the kernel reads these devices itself.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies.hidapi]
+version = "2.6"
+optional = true
+default-features = false
+features = ["windows-native"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = "5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Devices_Bluetooth", "Devices_Bluetooth_GenericAttributeProfile", "Devices_Enumeration",
+  "Foundation", "Foundation_Collections", "Storage_Streams",
+  "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Foundation",
+  "Win32_System_Com", "Win32_System_Power", "Win32_UI_Input_XboxController",
+] }
+
+[dev-dependencies]
+plist = "1"
+tempfile = "3"
